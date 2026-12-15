@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" fill="none">
+  <g stroke="#d4b06a" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Fine stationery double corner border -->
+    <path d="M12,148 L12,12 L148,12" stroke-width="1.2" stroke-opacity="0.7" />
+    <path d="M20,132 L20,20 L132,20" stroke-width="0.75" stroke-opacity="0.45" />
+    <!-- Botanical curved jasmine & olive stem -->
+    <path d="M18,18 C42,20 68,26 98,18" stroke-width="1" stroke-opacity="0.65" />
+    <path d="M18,18 C20,42 26,68 18,98" stroke-width="1" stroke-opacity="0.65" />
+    <path d="M18,18 C40,36 52,52 62,62" stroke-width="0.95" stroke-opacity="0.6" />
+    <!-- Delicate leaves along top branch -->
+    <path d="M44,21 C50,12 60,11 66,18 C58,23 50,24 44,21 Z" fill="#dfc182" fill-opacity="0.16" stroke-width="0.85" stroke-opacity="0.65" />
+    <path d="M72,21 C78,28 88,28 95,21 C87,16 78,16 72,21 Z" fill="#dfc182" fill-opacity="0.14" stroke-width="0.85" stroke-opacity="0.6" />
+    <!-- Delicate leaves along left branch -->
+    <path d="M21,44 C12,50 11,60 18,66 C23,58 24,50 21,44 Z" fill="#dfc182" fill-opacity="0.16" stroke-width="0.85" stroke-opacity="0.65" />
+    <path d="M21,72 C28,78 28,88 21,95 C16,87 16,78 21,72 Z" fill="#dfc182" fill-opacity="0.14" stroke-width="0.85" stroke-opacity="0.6" />
+    <!-- Diagonal blossom leaves -->
+    <path d="M36,36 C46,32 54,36 56,45 C47,46 40,43 36,36 Z" fill="#dfc182" fill-opacity="0.18" stroke-width="0.85" stroke-opacity="0.65" />
+    <path d="M36,36 C32,46 36,54 45,56 C46,47 43,40 36,36 Z" fill="#dfc182" fill-opacity="0.18" stroke-width="0.85" stroke-opacity="0.65" />
+    <!-- Small 5-petal jasmine bloom at corner -->
+    <g transform="translate(26, 26)">
+      <ellipse cx="0" cy="-6" rx="2.5" ry="5" fill="#f3e1ba" fill-opacity="0.28" stroke-width="0.75" />
+      <ellipse cx="5.7" cy="-1.8" rx="2.5" ry="5" transform="rotate(72 5.7 -1.8)" fill="#f3e1ba" fill-opacity="0.28" stroke-width="0.75" />
+      <ellipse cx="3.5" cy="4.8" rx="2.5" ry="5" transform="rotate(144 3.5 4.8)" fill="#f3e1ba" fill-opacity="0.28" stroke-width="0.75" />
+      <ellipse cx="-3.5" cy="4.8" rx="2.5" ry="5" transform="rotate(216 -3.5 4.8)" fill="#f3e1ba" fill-opacity="0.28" stroke-width="0.75" />
+      <ellipse cx="-5.7" cy="-1.8" rx="2.5" ry="5" transform="rotate(288 -5.7 -1.8)" fill="#f3e1ba" fill-opacity="0.28" stroke-width="0.75" />
+      <circle cx="0" cy="0" r="2.1" fill="#dfc182" fill-opacity="0.8" stroke="none" />
+    </g>
+    <!-- Delicate golden dots -->
+    <circle cx="108" cy="18" r="1.4" fill="#dfc182" fill-opacity="0.55" stroke="none" />
+    <circle cx="18" cy="108" r="1.4" fill="#dfc182" fill-opacity="0.55" stroke="none" />
+    <circle cx="67" cy="67" r="1.5" fill="#dfc182" fill-opacity="0.6" stroke="none" />
+  </g>
+</svg>

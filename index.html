@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3a0e14">
+  <meta name="description" content="An interactive Muslim wedding invitation — tap the antique gold wax seal to unfold your burgundy &amp; vellum invitation.">
+  <meta property="og:title" content="Wedding Invitation | Bismillah">
+  <meta property="og:description" content="You are cordially invited to celebrate our wedding. Tap the wax seal to open your invitation.">
+  <meta property="og:type" content="website">
+  <title>Wedding Invitation | Bismillah</title>
+
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+
+  <!-- Free Google Fonts: Classical Arabic + High-Contrast Editorial Serif + Script + Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Scheherazade+New:wght@400;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="is-locked">
+  <a class="skip-link" href="#invitation">Skip to wedding invitation</a>
+
+  <!-- =========================================================
+       STAGE 1 & STAGE 2: VERTICAL BURGUNDY POCKETFOLD & VELLUM SUITE
+       ========================================================= -->
+  <section
+    id="envelopeStage"
+    class="folio-stage"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="folioHeading"
+  >
+    <div class="folio-stage-backdrop" aria-hidden="true"></div>
+    <div class="folio-stage-pattern" aria-hidden="true"></div>
+
+    <div class="folio-stage-inner">
+      <!-- Interactive Vertical Pocketfold Wedding Suite -->
+      <div
+        id="envelopeInteractive"
+        class="folio"
+        role="button"
+        tabindex="0"
+        aria-label="Tap the gold wax seal to unfold your wedding invitation"
+      >
+        <!-- Inner Warm Blush-Cream Handmade Parchment Card (Unveiled as Flaps & Vellum Open) -->
+        <div class="folio-inner-card" aria-hidden="true">
+          <div class="folio-watermark" aria-hidden="true">
+            <span data-field="watermarkLine1">DD</span>
+            <span data-field="watermarkLine2">MM</span>
+            <span data-field="watermarkLine3">YY</span>
+          </div>
+
+          <div class="folio-preview-content">
+            <p class="folio-preview-bismillah" lang="ar" dir="rtl">
+              بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </p>
+            <p class="folio-preview-kicker">Together With Our Families</p>
+            <div class="folio-preview-names">
+              <span class="folio-preview-name" data-field="groomShort">[Groom]</span>
+              <span class="folio-preview-and">and</span>
+              <span class="folio-preview-name" data-field="brideShort">[Bride]</span>
+            </div>
+            <p class="folio-preview-sub">Invite You to Their Wedding</p>
+            <span class="folio-preview-ornament">✦</span>
+          </div>
+        </div>
+
+        <!-- Diagonal Sheer Frosted Vellum Strips (Upper & Lower Wrapping Layer) -->
+        <div class="vellum-ribbon vellum-ribbon--top" aria-hidden="true"></div>
+        <div class="vellum-ribbon vellum-ribbon--bottom" aria-hidden="true"></div>
+
+        <!-- Right Translucent Frosted Vellum Cover Fold (Conceals Details Until Opened) -->
+        <div class="folio-right-vellum" aria-hidden="true">
+          <div class="folio-right-vellum-sheen"></div>
+          <div class="folio-right-vellum-edge"></div>
+        </div>
+
+        <!-- Pressed Baby's Breath Sprigs Tucked Along the Burgundy Fold -->
+        <img
+          src="./assets/images/babys-breath-sprig.svg"
+          alt=""
+          class="folio-sprig folio-sprig--top"
+          aria-hidden="true"
+        >
+        <img
+          src="./assets/images/babys-breath-sprig.svg"
+          alt=""
+          class="folio-sprig folio-sprig--mid"
+          aria-hidden="true"
+        >
+        <img
+          src="./assets/images/babys-breath-sprig.svg"
+          alt=""
+          class="folio-sprig folio-sprig--bottom"
+          aria-hidden="true"
+        >
+
+        <!-- Left Deep Oxblood Burgundy Textured Angled Pocketfold Flap -->
+        <div class="folio-left-flap" aria-hidden="true">
+          <div class="folio-left-flap-paper"></div>
+          <div class="folio-left-flap-crease"></div>
+          <div class="folio-left-flap-rim"></div>
+        </div>
+
+        <!-- Sealed Cover Bismillah Header (Fades Smoothly Once Unfolding Begins) -->
+        <div class="folio-cover-header">
+          <p class="arabic-bismillah arabic-bismillah--cover" lang="ar" dir="rtl">
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+          </p>
+          <p id="folioHeading" class="folio-cover-kicker">Wedding Invitation</p>
+        </div>
+
+        <!-- Organic Antique-Brass Gold Wax Seal Clasp -->
+        <div class="wax-seal-wrap" aria-hidden="true">
+          <span class="wax-seal-halo"></span>
+          <div class="wax-seal-disc">
+            <svg viewBox="0 0 110 110" fill="none">
+              <defs>
+                <radialGradient id="brassRimGrad" cx="32%" cy="26%" r="74%">
+                  <stop offset="0%" stop-color="#f8e7be" />
+                  <stop offset="35%" stop-color="#d8b46d" />
+                  <stop offset="72%" stop-color="#a8813e" />
+                  <stop offset="100%" stop-color="#6e4e1e" />
+                </radialGradient>
+                <radialGradient id="brassWellGrad" cx="40%" cy="35%" r="68%">
+                  <stop offset="0%" stop-color="#e5c583" />
+                  <stop offset="65%" stop-color="#b48b44" />
+                  <stop offset="100%" stop-color="#7c5b24" />
+                </radialGradient>
+              </defs>
+              <!-- Authentic organic hand-poured wavy wax silhouette -->
+              <path
+                d="M55 5 C65 5 73 10 82 14 C91 18 99 25 102 35 C105 44 106 54 103 64 C100 74 96 84 87 91 C78 98 67 104 55 105 C44 105 33 101 24 94 C15 88 9 78 6 67 C4 56 5 45 9 34 C13 24 20 15 30 10 C39 6 47 5 55 5 Z"
+                fill="url(#brassRimGrad)"
+              />
+              <!-- Hand-stamped recessed inner rim -->
+              <circle cx="55" cy="55" r="37" fill="url(#brassWellGrad)" stroke="#f6e6be" stroke-opacity="0.48" stroke-width="1.4" />
+              <circle cx="55" cy="55" r="32.5" stroke="#5b3f15" stroke-opacity="0.45" stroke-width="1.1" />
+              <!-- Subtle vertical center divider line (matching editorial monogram stamp) -->
+              <line x1="55" y1="36" x2="55" y2="74" stroke="#f7e8c4" stroke-opacity="0.72" stroke-width="1.15" />
+            </svg>
+            <div class="wax-seal-monogram">
+              <span data-field="waxLeft">G</span>
+              <span data-field="waxRight">B</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Tactile Prompt Bar on Closed Cover -->
+        <div class="folio-cover-footer">
+          <button id="openEnvelopeBtn" class="btn-unseal" type="button">
+            <span>Tap to Open Your Invitation</span>
+            <span class="btn-unseal-chevron" aria-hidden="true">›</span>
+          </button>
+
+          <label class="music-opt-in" for="openWithMusicToggle">
+            <input id="openWithMusicToggle" type="checkbox">
+            <span class="music-opt-in-box" aria-hidden="true"></span>
+            <span class="music-opt-in-text">Include gentle background music (optional)</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 3: COMPLETE SINGLE-PAGE MUSLIM WEDDING INVITATION
+       ========================================================= -->
+  <div id="mainInvitation" class="main-invitation" aria-hidden="true">
+    <!-- Sticky Burgundy Velvet Navigation Bar -->
+    <header id="siteHeader" class="site-header">
+      <div class="site-header-inner">
+        <a href="#invitation" class="brand-monogram" aria-label="Back to invitation top">
+          <span class="brand-star" aria-hidden="true">✦</span>
+          <span data-field="monogram">[G &amp; B]</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary invitation navigation">
+          <a href="#invitation">Invitation</a>
+          <a href="#blessing">Blessing</a>
+          <a href="#countdown">Countdown</a>
+          <a href="#venue">Details &amp; Venue</a>
+          <a href="#closing">Share</a>
+        </nav>
+
+        <div class="header-controls">
+          <!-- Optional Music Controls: Play/Pause + Mute/Unmute -->
+          <div class="audio-controls" role="group" aria-label="Background music controls">
+            <button
+              id="musicPlayBtn"
+              class="icon-btn icon-btn--pill"
+              type="button"
+              aria-pressed="false"
+              aria-label="Play background music"
+              title="Play or pause background music"
+            >
+              <svg class="icon-play" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M8 5.5V18.5L18.5 12L8 5.5Z" fill="currentColor" />
+              </svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="6.5" y="5.5" width="3.8" height="13" rx="1" fill="currentColor" />
+                <rect x="13.7" y="5.5" width="3.8" height="13" rx="1" fill="currentColor" />
+              </svg>
+              <span id="musicPlayLabel" class="icon-btn-label">Music</span>
+            </button>
+
+            <button
+              id="musicMuteBtn"
+              class="icon-btn"
+              type="button"
+              aria-pressed="false"
+              aria-label="Mute background music"
+              title="Mute or unmute background music"
+            >
+              <svg class="icon-volume-on" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M11 5.5L6.5 9.5H3.5V14.5H6.5L11 18.5V5.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                <path d="M15 9.2C16.2 10.3 16.2 13.7 15 14.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                <path d="M17.8 6.8C20.2 9.4 20.2 14.6 17.8 17.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+              <svg class="icon-volume-muted" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M11 5.5L6.5 9.5H3.5V14.5H6.5L11 18.5V5.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                <path d="M15.5 9.5L20.5 14.5M20.5 9.5L15.5 14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Replay Pocketfold Animation -->
+          <button
+            id="replayBtnHeader"
+            class="icon-btn"
+            type="button"
+            aria-label="Replay invitation opening animation"
+            title="Replay envelope opening"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3.5" y="6" width="17" height="12" rx="2" stroke="currentColor" stroke-width="1.6" />
+              <path d="M4.5 7L12 12.6L19.5 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <!-- Mobile Menu Toggle -->
+          <button
+            id="mobileMenuBtn"
+            class="icon-btn mobile-menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobileNavDrawer"
+            aria-label="Open navigation menu"
+          >
+            <svg class="icon-menu-open" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+            <svg class="icon-menu-close" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobile invitation navigation" hidden>
+        <a href="#invitation" class="mobile-nav-link">Invitation</a>
+        <a href="#blessing" class="mobile-nav-link">Quran Verse &amp; Blessing</a>
+        <a href="#countdown" class="mobile-nav-link">Countdown</a>
+        <a href="#venue" class="mobile-nav-link">Wedding Details &amp; Venue</a>
+        <a href="#closing" class="mobile-nav-link">Share &amp; Families</a>
+        <button id="replayBtnMobile" class="mobile-nav-replay" type="button">
+          Replay Envelope Opening
+        </button>
+      </nav>
+    </header>
+
+    <main id="mainContent" tabindex="-1">
+      <!-- =====================================================
+           SECTION 1: EDITORIAL BURGUNDY-POCKETFOLD & PARCHMENT HERO
+           ===================================================== -->
+      <section id="invitation" class="hero-section">
+        <div class="hero-ambient-pattern" aria-hidden="true"></div>
+        <div id="floatingPetals" class="floating-petals" aria-hidden="true"></div>
+
+        <div class="hero-container">
+          <!-- Iconic Open Burgundy Pocketfold + Sheer Vellum + Warm Cotton Invitation Suite -->
+          <article class="suite-card">
+            <!-- Ghost Oversized Stacked Date Watermark (Editorial Right Edge) -->
+            <div class="suite-watermark" aria-hidden="true">
+              <span data-field="watermarkLine1">DD</span>
+              <span data-field="watermarkLine2">MM</span>
+              <span data-field="watermarkLine3">YY</span>
+            </div>
+
+            <!-- Delicate Vertical Gold Hairline Accent Rule -->
+            <div class="suite-vertical-rule" aria-hidden="true">
+              <span></span>
+              <i>✦</i>
+              <span></span>
+            </div>
+
+            <!-- Sheer Frosted Diagonal Vellum Strips framing the opened card -->
+            <div class="suite-vellum suite-vellum--top" aria-hidden="true"></div>
+            <div class="suite-vellum suite-vellum--bottom" aria-hidden="true"></div>
+
+            <!-- Tucked Pressed Baby's Breath Sprigs on Left Edge -->
+            <img
+              src="./assets/images/babys-breath-sprig.svg"
+              alt=""
+              class="suite-sprig suite-sprig--top"
+              aria-hidden="true"
+            >
+            <img
+              src="./assets/images/babys-breath-sprig.svg"
+              alt=""
+              class="suite-sprig suite-sprig--mid"
+              aria-hidden="true"
+            >
+            <img
+              src="./assets/images/babys-breath-sprig.svg"
+              alt=""
+              class="suite-sprig suite-sprig--bottom"
+              aria-hidden="true"
+            >
+
+            <!-- Opened Left Deep Burgundy Textured Angled Pocketfold Flap -->
+            <div class="suite-left-flap" aria-hidden="true">
+              <div class="suite-left-flap-paper"></div>
+              <div class="suite-left-flap-crease"></div>
+            </div>
+
+            <!-- Decorative Heirloom Antique-Gold Wax Seal (Clicking Replays Opening!) -->
+            <button
+              id="heroSealReplayBtn"
+              class="suite-wax-seal"
+              type="button"
+              aria-label="Replay invitation opening animation"
+              title="Tap seal to replay opening animation"
+            >
+              <svg viewBox="0 0 110 110" fill="none" aria-hidden="true">
+                <defs>
+                  <radialGradient id="heroBrassRim" cx="32%" cy="26%" r="74%">
+                    <stop offset="0%" stop-color="#f8e7be" />
+                    <stop offset="35%" stop-color="#d8b46d" />
+                    <stop offset="72%" stop-color="#a8813e" />
+                    <stop offset="100%" stop-color="#6e4e1e" />
+                  </radialGradient>
+                  <radialGradient id="heroBrassWell" cx="40%" cy="35%" r="68%">
+                    <stop offset="0%" stop-color="#e5c583" />
+                    <stop offset="65%" stop-color="#b48b44" />
+                    <stop offset="100%" stop-color="#7c5b24" />
+                  </radialGradient>
+                </defs>
+                <path
+                  d="M55 5 C65 5 73 10 82 14 C91 18 99 25 102 35 C105 44 106 54 103 64 C100 74 96 84 87 91 C78 98 67 104 55 105 C44 105 33 101 24 94 C15 88 9 78 6 67 C4 56 5 45 9 34 C13 24 20 15 30 10 C39 6 47 5 55 5 Z"
+                  fill="url(#heroBrassRim)"
+                />
+                <circle cx="55" cy="55" r="37" fill="url(#heroBrassWell)" stroke="#f6e6be" stroke-opacity="0.48" stroke-width="1.4" />
+                <circle cx="55" cy="55" r="32.5" stroke="#5b3f15" stroke-opacity="0.45" stroke-width="1.1" />
+                <line x1="55" y1="36" x2="55" y2="74" stroke="#f7e8c4" stroke-opacity="0.72" stroke-width="1.15" />
+              </svg>
+              <span class="wax-seal-monogram wax-seal-monogram--sm" aria-hidden="true">
+                <span data-field="waxLeft">G</span>
+                <span data-field="waxRight">N</span>
+              </span>
+            </button>
+
+            <!-- Main Sunlit Editorial Invitation Typography Column -->
+            <div class="suite-content">
+              <!-- 1. Verified Bismillah in Classical Arabic Calligraphy -->
+              <p class="arabic-bismillah arabic-bismillah--hero" lang="ar" dir="rtl">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+              </p>
+              <p class="bismillah-translation">
+                In the Name of Allah, the Most Compassionate, the Most Merciful
+              </p>
+
+              <p class="eyebrow eyebrow--wine">Together With Their Families</p>
+
+              <!-- 3 & 4. Groom's Name & Bride's Name (High-Contrast Editorial Burgundy Serif) -->
+              <h1 class="couple-names">
+                <span class="couple-person">
+                  <span class="couple-name" data-field="groomName">[Groom's Full Name]</span>
+                  <span class="couple-lineage" data-field="groomParents">Son of [Groom's Parents' Names]</span>
+                </span>
+                <span class="couple-and" aria-hidden="true">and</span>
+                <span class="couple-person">
+                  <span class="couple-name" data-field="brideName">NAHIDA NECHU</span>
+                  <span class="couple-lineage" data-field="brideParents">Daughter of [Bride's Parents' Names]</span>
+                </span>
+              </h1>
+
+              <p class="hero-invite-line">Invite You to Their Nikah &amp; Wedding</p>
+
+              <!-- Editorial Centered Date, Time & Venue Block -->
+              <div class="hero-editorial-details" aria-label="Wedding highlights">
+                <p class="hero-date-display" data-field="dateDisplay">[Day, DD Month YYYY]</p>
+                <p class="hero-time-display" data-field="timeDisplay">[Start Time – End Time]</p>
+                <p class="hero-venue-display" data-field="venueName">[Wedding Venue Name]</p>
+              </div>
+
+              <!-- Signature Deep Burgundy Pill Actions -->
+              <div class="hero-actions">
+                <a href="#venue" class="btn btn--burgundy">
+                  <span>Details &amp; Venue</span>
+                  <span class="btn-chevron" aria-hidden="true">›</span>
+                </a>
+                <a href="#closing" class="btn btn--burgundy-outline">
+                  <span>Share Invitation</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <a href="#blessing" class="scroll-cue" aria-label="Scroll to Quranic blessing">
+            <span>Scroll to explore</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 8L10 13L15 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 2: VERIFIED QURAN VERSE & INVITATION MESSAGE
+           ===================================================== -->
+      <section id="blessing" class="section section--parchment">
+        <div class="section-container">
+          <div class="parchment-frame reveal-on-scroll">
+            <img src="./assets/images/floral-corner.svg" alt="" class="card-corner card-corner--tl" loading="lazy" aria-hidden="true">
+            <img src="./assets/images/floral-corner.svg" alt="" class="card-corner card-corner--tr" loading="lazy" aria-hidden="true">
+            <img src="./assets/images/floral-corner.svg" alt="" class="card-corner card-corner--bl" loading="lazy" aria-hidden="true">
+            <img src="./assets/images/floral-corner.svg" alt="" class="card-corner card-corner--br" loading="lazy" aria-hidden="true">
+
+            <!-- Subtle Pointed Islamic Arch Crown -->
+            <div class="panel-arch-header" aria-hidden="true">
+              <svg viewBox="0 0 180 42" fill="none">
+                <path d="M10 38 C52 38 74 22 90 6 C106 22 128 38 170 38" stroke="#9f793e" stroke-width="1.15" stroke-opacity="0.72" />
+                <circle cx="90" cy="6" r="2.3" fill="#9f793e" />
+              </svg>
+            </div>
+
+            <p class="eyebrow eyebrow--gold-ink">Quranic Blessing</p>
+
+            <!-- 2. Verified Surah Ar-Rum (30:21) -->
+            <figure class="quran-block">
+              <blockquote class="quran-arabic" lang="ar" dir="rtl">
+                وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِقَوْمٍ يَتَفَكَّرُونَ
+              </blockquote>
+              <p class="quran-translation">
+                “And of His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy. Indeed in that are signs for a people who give thought.”
+              </p>
+              <figcaption class="quran-reference">
+                Surah Ar-Rum · 30:21 <span class="quran-translation-source">(Sahih International)</span>
+              </figcaption>
+            </figure>
+
+            <div class="ornament-divider ornament-divider--wine" aria-hidden="true">
+              <span class="ornament-line"></span>
+              <svg class="ornament-star" viewBox="0 0 28 28" fill="none">
+                <rect x="6" y="6" width="16" height="16" stroke="currentColor" stroke-width="1.2" />
+                <rect x="6" y="6" width="16" height="16" transform="rotate(45 14 14)" stroke="currentColor" stroke-width="1.2" />
+                <circle cx="14" cy="14" r="2.2" fill="currentColor" />
+              </svg>
+              <span class="ornament-line"></span>
+            </div>
+
+            <!-- 5. Wedding Invitation Message -->
+            <div class="invitation-message-block">
+              <h2 class="section-heading section-heading--script">Our Joyful Beginning</h2>
+              <p class="invitation-message" data-field="invitationMessage">
+                With immense gratitude to Allah (SWT) and the love of our families, we joyfully invite you to join us as we begin our new chapter together in marriage. Your gracious presence and heartfelt prayers (du’a) will make this blessed occasion truly unforgettable.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 3: LIVE WEDDING COUNTDOWN (DEEP BURGUNDY VELVET)
+           ===================================================== -->
+      <section id="countdown" class="section section--burgundy">
+        <div class="section-pattern" aria-hidden="true"></div>
+        <div class="section-container reveal-on-scroll">
+          <p class="eyebrow">Counting Down to the Blessed Day</p>
+          <h2 class="section-heading section-heading--serif">Save the Date</h2>
+
+          <p class="countdown-date-caption">
+            <span data-field="dateDisplay">[Day, DD Month YYYY]</span>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <span data-field="timeDisplay">[Start Time – End Time]</span>
+          </p>
+
+          <!-- Live 4-Unit Countdown Timer -->
+          <div id="countdownTimer" class="countdown-grid" role="timer" aria-label="Time remaining until the wedding">
+            <div class="countdown-card">
+              <strong id="countdownDays" class="countdown-value">00</strong>
+              <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-card">
+              <strong id="countdownHours" class="countdown-value">00</strong>
+              <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-card">
+              <strong id="countdownMinutes" class="countdown-value">00</strong>
+              <span class="countdown-label">Minutes</span>
+            </div>
+            <div class="countdown-card">
+              <strong id="countdownSeconds" class="countdown-value">00</strong>
+              <span class="countdown-label">Seconds</span>
+            </div>
+          </div>
+
+          <!-- Clearly Labeled Placeholder Notice (auto-hides once weddingDateISO is configured) -->
+          <p id="countdownPreviewNote" class="countdown-preview-note" hidden>
+            Preview Countdown — Set your actual wedding date &amp; time in <code>js/script.js</code>.
+          </p>
+
+          <!-- Automatic Wedding-Day Message (shown once countdown completes) -->
+          <div id="weddingDayBanner" class="wedding-day-banner" hidden>
+            <p class="wedding-day-arabic" lang="ar" dir="rtl">
+              بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+            </p>
+            <h3 class="wedding-day-title">Alhamdulillah — Today Is Our Wedding Day</h3>
+            <p class="wedding-day-text">
+              “May Allah bless for you, and may He bless on you, and combine both of you in good.”
+              We cannot wait to welcome you and celebrate together.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 4: WEDDING DETAILS & INTERACTIVE VENUE CARD
+           ===================================================== -->
+      <section id="venue" class="section section--blush">
+        <div class="section-container">
+          <div class="section-header reveal-on-scroll">
+            <p class="eyebrow eyebrow--gold-ink">Ceremony &amp; Gathering</p>
+            <h2 class="section-heading section-heading--serif section-heading--dark">Wedding Details &amp; Venue</h2>
+          </div>
+
+          <div class="details-venue-grid">
+            <!-- Left Card: Warm Handmade Paper Schedule Card -->
+            <article class="detail-panel detail-panel--parchment reveal-on-scroll">
+              <div class="panel-arch-header" aria-hidden="true">
+                <svg viewBox="0 0 120 34" fill="none">
+                  <path d="M8 30 C34 30 48 18 60 6 C72 18 86 30 112 30" stroke="#9f793e" stroke-width="1.2" />
+                  <circle cx="60" cy="6" r="2.2" fill="#9f793e" />
+                </svg>
+              </div>
+              <h3 class="panel-title">When We Gather</h3>
+
+              <dl class="detail-list">
+                <div class="detail-row">
+                  <dt>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.5" />
+                      <path d="M8 3.5V6.5M16 3.5V6.5M3.5 9.5H20.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                    <span>Wedding Date</span>
+                  </dt>
+                  <dd data-field="dateDisplay">[Day, DD Month YYYY]</dd>
+                </div>
+
+                <div class="detail-row">
+                  <dt>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M18.5 14.5A7 7 0 0 1 9.5 5.5A7.2 7.2 0 1 0 18.5 14.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                    </svg>
+                    <span>Islamic Date</span>
+                  </dt>
+                  <dd data-field="hijriDate">[Hijri Date — Optional]</dd>
+                </div>
+
+                <div class="detail-row">
+                  <dt>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5" />
+                      <path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Wedding Time</span>
+                  </dt>
+                  <dd data-field="timeDisplay">[Start Time – End Time]</dd>
+                </div>
+
+                <div class="detail-row">
+                  <dt>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 3.5L14.2 8.8L20 9.4L15.6 13.2L16.9 18.9L12 15.9L7.1 18.9L8.4 13.2L4 9.4L9.8 8.8L12 3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                    </svg>
+                    <span>Program &amp; Note</span>
+                  </dt>
+                  <dd data-field="scheduleNote">[Nikah Ceremony &amp; Reception Details — Optional]</dd>
+                </div>
+              </dl>
+
+              <div class="panel-actions">
+                <button id="addToCalendarBtn" class="btn btn--burgundy-outline" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M8 3.5V6.5M16 3.5V6.5M12 11.5V16.5M9.5 14H14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                  <span>Add to Google Calendar</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Right Card: Deep Burgundy Textured Interactive Venue Card -->
+            <article class="detail-panel detail-panel--burgundy venue-card reveal-on-scroll">
+              <div class="panel-arch-header" aria-hidden="true">
+                <svg viewBox="0 0 120 34" fill="none">
+                  <path d="M8 30 C34 30 48 18 60 6 C72 18 86 30 112 30" stroke="#dfc084" stroke-width="1.2" />
+                  <circle cx="60" cy="6" r="2.2" fill="#dfc084" />
+                </svg>
+              </div>
+              <p class="eyebrow venue-eyebrow">Location &amp; Directions</p>
+              <h3 class="venue-name" data-field="venueName">[Wedding Venue Name]</h3>
+
+              <address class="venue-address">
+                <span data-field="venueAddress">[Street Address, City, State, Postal Code]</span>
+              </address>
+
+              <p class="venue-note" data-field="venueNote">
+                [Parking Information or Landmark Directions — Optional]
+              </p>
+
+              <div class="venue-actions">
+                <a
+                  id="mapsDirectionBtn"
+                  class="btn btn--gold"
+                  href="#venue"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 21S6 15.2 6 10A6 6 0 1 1 18 10C18 15.2 12 21 12 21Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                    <circle cx="12" cy="10" r="2.3" stroke="currentColor" stroke-width="1.7" />
+                  </svg>
+                  <span>Get Google Maps Directions</span>
+                </a>
+
+                <button id="copyAddressBtn" class="btn btn--outline-gold" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="8.5" y="8.5" width="11" height="12" rx="2" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M15.5 8.5V6A2 2 0 0 0 13.5 4H6.5A2 2 0 0 0 4.5 6V15A2 2 0 0 0 6.5 17H8.5" stroke="currentColor" stroke-width="1.6" />
+                  </svg>
+                  <span id="copyAddressLabel">Copy Venue Address</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 5: SHARE INVITATION & CLOSING FROM FAMILIES
+           ===================================================== -->
+      <section id="closing" class="section section--burgundy section--closing">
+        <div class="section-pattern" aria-hidden="true"></div>
+        <div class="section-container">
+          <!-- Share & Replay Actions Card -->
+          <div class="share-card reveal-on-scroll">
+            <p class="eyebrow">Share the Joy</p>
+            <h2 class="section-heading section-heading--serif">Share This Invitation</h2>
+            <p class="share-lead">
+              Kindly share this digital invitation with family and loved ones.
+            </p>
+
+            <div class="share-actions">
+              <button id="shareInvitationBtn" class="btn btn--gold" type="button">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="18" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.6" />
+                  <circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.6" />
+                  <circle cx="18" cy="18.5" r="2.5" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M8.3 10.8L15.7 6.7M8.3 13.2L15.7 17.3" stroke="currentColor" stroke-width="1.6" />
+                </svg>
+                <span>Share Invitation</span>
+              </button>
+
+              <button id="copyUrlBtn" class="btn btn--outline-gold" type="button">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M10 14L14 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  <path d="M14.5 13.5L16.5 11.5A3.5 3.5 0 0 0 11.5 6.5L9.5 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  <path d="M9.5 10.5L7.5 12.5A3.5 3.5 0 0 0 12.5 17.5L14.5 15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <span id="copyUrlLabel">Copy Invitation Link</span>
+              </button>
+
+              <button id="replayBtnFooter" class="btn btn--ghost-gold" type="button">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4.5 12A7.5 7.5 0 1 1 6.7 17.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  <path d="M4.5 16.8V12H9.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Replay Envelope</span>
+              </button>
+            </div>
+
+            <!-- Fallback Share Panel for Browsers Without Web Share API -->
+            <div id="shareFallbackPanel" class="share-fallback" hidden>
+              <p class="share-fallback-label">Quick share options:</p>
+              <div class="share-fallback-links">
+                <a id="shareWhatsappLink" class="share-chip" href="#" target="_blank" rel="noopener noreferrer">
+                  Share on WhatsApp
+                </a>
+                <a id="shareEmailLink" class="share-chip" href="#">
+                  Share via Email
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="ornament-divider" aria-hidden="true">
+            <span class="ornament-line"></span>
+            <svg class="ornament-star" viewBox="0 0 28 28" fill="none">
+              <rect x="6" y="6" width="16" height="16" stroke="currentColor" stroke-width="1.2" />
+              <rect x="6" y="6" width="16" height="16" transform="rotate(45 14 14)" stroke="currentColor" stroke-width="1.2" />
+              <circle cx="14" cy="14" r="2.2" fill="currentColor" />
+            </svg>
+            <span class="ornament-line"></span>
+          </div>
+
+          <!-- 11. Closing Message & Invitation From the Families -->
+          <div class="families-closing reveal-on-scroll">
+            <p class="eyebrow">With Warmth, Love &amp; Prayers</p>
+            <p class="closing-message" data-field="closingMessage">
+              Your presence, warm wishes, and sincere prayers mean the world to us. We look forward to welcoming you and sharing in the joy of this blessed day, Insha’Allah.
+            </p>
+
+            <div class="families-grid">
+              <div class="family-box">
+                <span class="family-label">With Love From the Groom’s Family</span>
+                <p class="family-name" data-field="groomFamily">[Groom's Family Name]</p>
+              </div>
+              <div class="family-box">
+                <span class="family-label">With Love From the Bride’s Family</span>
+                <p class="family-name" data-field="brideFamily">[Bride's Family Name]</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="section-container">
+        <p class="footer-bismillah" lang="ar" dir="rtl">
+          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </p>
+        <p class="footer-script">We look forward to celebrating with you</p>
+        <p class="footer-couple">
+          <span data-field="groomName">[Groom's Full Name]</span>
+          <span class="footer-amp">&amp;</span>
+          <span data-field="brideName">[Bride's Full Name]</span>
+        </p>
+        <p class="footer-date" data-field="dateDisplay">[Day, DD Month YYYY]</p>
+      </div>
+    </footer>
+
+    <!-- Back-to-Top Floating Button -->
+    <button
+      id="backToTopBtn"
+      class="back-to-top"
+      type="button"
+      aria-label="Back to top"
+      title="Back to top"
+    >
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 14.5L12 8.5L18 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Optional Background Audio (Zero Autoplay; Plays Only After User Action) -->
+  <audio id="bgAudio" preload="none" loop>
+    <source src="./assets/music/wedding-ambient.m4a" type="audio/mp4">
+  </audio>
+
+  <!-- Accessible Live Status Toast -->
+  <div id="toastRegion" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./js/script.js" defer></script>
+</body>
+</html>
