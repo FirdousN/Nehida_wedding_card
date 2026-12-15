@@ -307,6 +307,18 @@ button {
   border-color: var(--gold-300);
 }
 
+.btn--subtle-wine {
+  background: transparent;
+  border-color: rgba(91, 40, 48, 0.28);
+  color: var(--ink-700);
+}
+
+.btn--subtle-wine:hover {
+  background: rgba(91, 40, 48, 0.08);
+  border-color: var(--ink-900);
+  color: var(--ink-900);
+}
+
 /* ==========================================================================
    STAGE 1 & STAGE 2: VERTICAL BURGUNDY POCKETFOLD & TRANSLUCENT VELLUM SUITE
    ========================================================================== */
@@ -441,12 +453,11 @@ button {
   transform: translateY(0);
 }
 
-.folio-preview-bismillah {
-  margin: 0 0 12px;
-  font-family: var(--font-arabic);
-  font-size: clamp(1.1rem, 4.4vw, 1.45rem);
-  line-height: 1.85;
-  color: var(--gold-600);
+.folio-preview-ornament {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  color: var(--gold-500);
 }
 
 .folio-preview-kicker {
@@ -485,16 +496,11 @@ button {
 }
 
 .folio-preview-sub {
-  margin: 0 0 10px;
+  margin: 0;
   font-size: 0.62rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-700);
-}
-
-.folio-preview-ornament {
-  font-size: 0.8rem;
-  color: var(--gold-500);
 }
 
 /* Layer 2: Signature Slender Diagonal Sheer Frosted Vellum Strips */
@@ -1123,7 +1129,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 18px 10px 44px;
+  padding: 16px 10px 30px;
   isolation: isolate;
   overflow: hidden;
   background-color: var(--burgundy-950);
@@ -1192,7 +1198,7 @@ button {
 .suite-card {
   position: relative;
   width: 100%;
-  min-height: min(82svh, 740px);
+  min-height: min(76svh, 660px);
   border-radius: 18px;
   overflow: clip;
   background-color: var(--parchment-100);
@@ -1207,7 +1213,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 52px 16px 46px clamp(80px, 26vw, 200px);
+  padding: 40px 16px 38px clamp(80px, 26vw, 200px);
 }
 
 /* Oversized Ghost Stacked Editorial Date Watermark */
@@ -1391,19 +1397,12 @@ button {
 }
 
 .couple-names {
-  margin: 18px 0 18px;
+  margin: 14px 0 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   font-weight: 400;
-}
-
-.couple-person {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
 }
 
 .couple-name {
@@ -1415,13 +1414,6 @@ button {
   text-transform: uppercase;
   color: var(--ink-900);
   overflow-wrap: anywhere;
-}
-
-.couple-lineage {
-  font-family: var(--font-serif);
-  font-size: clamp(0.9rem, 2.5vw, 1.08rem);
-  font-style: italic;
-  color: var(--ink-600);
 }
 
 .couple-and {
@@ -1514,9 +1506,17 @@ button {
 
 .section {
   position: relative;
-  padding: 68px 16px;
+  padding: 46px 16px;
   text-align: center;
   scroll-margin-top: calc(var(--header-height) + 10px);
+}
+
+.section--compact {
+  padding: 38px 16px;
+}
+
+.section--event {
+  padding: 50px 16px;
 }
 
 .section-container {
@@ -1586,19 +1586,19 @@ button {
 }
 
 /* ==========================================================================
-   SECTION 2: VERIFIED QURAN VERSE & INVITATION MESSAGE
+   SECTION 2: INTERACTIVE ISLAMIC BLESSING & DU'A CARD
    ========================================================================== */
 
 .parchment-frame {
   position: relative;
-  max-width: 820px;
+  max-width: 780px;
   margin: 0 auto;
-  padding: 44px 20px;
+  padding: 32px 20px;
   border-radius: var(--radius-md);
   border: 1px solid rgba(133, 97, 41, 0.34);
   background-color: var(--parchment-50);
   background-image:
-    linear-gradient(180deg, rgba(251, 246, 239, 0.88), rgba(243, 230, 216, 0.92)),
+    linear-gradient(180deg, rgba(251, 246, 239, 0.9), rgba(243, 230, 216, 0.94)),
     url('../assets/images/parchment-botanical.jpg');
   background-size: cover;
   background-position: center;
@@ -1607,9 +1607,9 @@ button {
 
 .card-corner {
   position: absolute;
-  width: clamp(54px, 12vw, 104px);
+  width: clamp(46px, 11vw, 86px);
   height: auto;
-  opacity: 0.62;
+  opacity: 0.58;
   pointer-events: none;
 }
 
@@ -1636,68 +1636,181 @@ button {
   transform: scale(-1);
 }
 
+.blessing-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  margin: 4px auto 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(133, 97, 41, 0.28);
+  background: rgba(234, 215, 198, 0.45);
+}
+
+.blessing-tab {
+  min-height: 34px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-700);
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.blessing-tab:hover {
+  color: var(--ink-900);
+}
+
+.blessing-tab.is-active {
+  background: var(--burgundy-900);
+  color: var(--gold-200);
+  box-shadow: 0 4px 12px rgba(45, 10, 15, 0.24);
+}
+
 .quran-block {
-  margin: 18px auto 24px;
-  max-width: 680px;
+  margin: 10px auto 16px;
+  max-width: 650px;
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-luxury);
+}
+
+.quran-block.is-switching {
+  opacity: 0;
+  transform: translateY(4px);
 }
 
 .quran-arabic {
-  margin: 0 auto 22px;
+  margin: 0 auto 12px;
   font-family: var(--font-arabic);
-  font-size: clamp(1.45rem, 4.5vw, 2.15rem);
+  font-size: clamp(1.38rem, 4.4vw, 2rem);
   font-weight: 400;
-  line-height: 2.25;
+  line-height: 2.15;
   color: var(--ink-900);
   direction: rtl;
   text-align: center;
 }
 
+.blessing-translit {
+  margin: 0 auto 8px;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--gold-600);
+}
+
 .quran-translation {
   margin: 0 auto;
   font-family: var(--font-serif);
-  font-size: clamp(1.12rem, 2.8vw, 1.42rem);
+  font-size: clamp(1.06rem, 2.7vw, 1.3rem);
   font-style: italic;
-  line-height: 1.7;
+  line-height: 1.62;
   color: var(--ink-700);
 }
 
 .quran-reference {
-  margin-top: 14px;
-  font-size: 0.72rem;
+  margin-top: 10px;
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gold-600);
 }
 
-.quran-translation-source {
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: none;
-  color: var(--ink-600);
+.blessing-actions {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
 }
 
-.invitation-message-block {
-  max-width: 640px;
-  margin: 0 auto;
+.btn-dua {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(133, 97, 41, 0.45);
+  background: rgba(251, 246, 239, 0.78);
+  color: var(--ink-900);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: transform 0.25s var(--ease-luxury), background-color 0.25s ease,
+    border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-dua:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-500);
+  background: #fff9f0;
+  box-shadow: 0 8px 18px rgba(66, 16, 23, 0.12);
+}
+
+.btn-dua[aria-pressed='true'] {
+  background: linear-gradient(135deg, var(--burgundy-800), var(--burgundy-900));
+  border-color: var(--burgundy-900);
+  color: var(--gold-200);
+}
+
+.btn-dua-icon {
+  color: var(--gold-500);
+  font-size: 0.85rem;
+}
+
+.btn-dua[aria-pressed='true'] .btn-dua-icon {
+  color: var(--gold-300);
+}
+
+.dua-sparkle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+  font-size: 0.85rem;
+  color: var(--gold-500);
+  animation: duaFloat 1.05s var(--ease-luxury) forwards;
+}
+
+@keyframes duaFloat {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -46px))) scale(1.15) rotate(35deg);
+  }
 }
 
 .invitation-message {
-  margin: 10px auto 0;
+  max-width: 620px;
+  margin: 0 auto;
   font-family: var(--font-serif);
-  font-size: clamp(1.12rem, 2.6vw, 1.38rem);
-  line-height: 1.75;
+  font-size: clamp(1.06rem, 2.5vw, 1.28rem);
+  line-height: 1.68;
   color: var(--ink-700);
 }
 
 /* ==========================================================================
-   SECTION 3: LIVE WEDDING COUNTDOWN
+   SECTION 3: LIVE COUNTDOWN + DATE, TIME & VENUE
    ========================================================================== */
 
+.countdown-block {
+  margin-bottom: 34px;
+}
+
 .countdown-date-caption {
-  margin: 0 auto 28px;
+  margin: 0 auto 20px;
   font-family: var(--font-serif);
-  font-size: clamp(1.08rem, 2.8vw, 1.34rem);
+  font-size: clamp(1.04rem, 2.6vw, 1.26rem);
   color: var(--parchment-200);
 }
 
@@ -1709,23 +1822,29 @@ button {
 .countdown-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  max-width: 640px;
+  gap: 10px;
+  max-width: 580px;
   margin: 0 auto;
 }
 
 .countdown-card {
-  padding: 20px 10px;
+  padding: 16px 8px;
   border-radius: var(--radius-md);
   border: 1px solid rgba(229, 198, 134, 0.42);
   background: linear-gradient(180deg, rgba(69, 18, 25, 0.76), rgba(33, 7, 10, 0.88));
-  box-shadow: 0 12px 30px rgba(17, 3, 5, 0.36);
+  box-shadow: 0 10px 26px rgba(17, 3, 5, 0.34);
+  transition: transform 0.25s var(--ease-luxury), border-color 0.25s ease;
+}
+
+.countdown-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(247, 232, 196, 0.65);
 }
 
 .countdown-value {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 6.8vw, 3.45rem);
+  font-size: clamp(1.95rem, 6.2vw, 3.05rem);
   font-weight: 400;
   line-height: 1.05;
   color: var(--gold-200);
@@ -1734,52 +1853,27 @@ button {
 
 .countdown-label {
   display: block;
-  margin-top: 6px;
-  font-size: 0.68rem;
+  margin-top: 5px;
+  font-size: 0.66rem;
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--parchment-200);
 }
 
-.countdown-preview-note {
-  margin: 20px auto 0;
-  display: inline-block;
-  padding: 8px 16px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(229, 198, 134, 0.34);
-  background: rgba(33, 7, 10, 0.62);
-  font-size: 0.75rem;
-  color: var(--gold-200);
-}
-
-.countdown-preview-note code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.76rem;
-  color: var(--parchment-50);
-}
-
 .wedding-day-banner {
-  max-width: 680px;
-  margin: 20px auto 0;
-  padding: 32px 22px;
+  max-width: 620px;
+  margin: 16px auto 0;
+  padding: 24px 20px;
   border-radius: var(--radius-md);
   border: 1px solid rgba(229, 198, 134, 0.56);
   background: rgba(33, 7, 10, 0.76);
 }
 
-.wedding-day-arabic {
-  margin: 0 0 14px;
-  font-family: var(--font-arabic);
-  font-size: clamp(1.35rem, 4.4vw, 1.95rem);
-  line-height: 2.1;
-  color: var(--gold-200);
-}
-
 .wedding-day-title {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 4.2vw, 2.05rem);
+  font-size: clamp(1.4rem, 4vw, 1.95rem);
   font-weight: 500;
   color: var(--parchment-50);
 }
@@ -1787,25 +1881,22 @@ button {
 .wedding-day-text {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-style: italic;
   color: var(--parchment-200);
 }
 
-/* ==========================================================================
-   SECTION 4: WEDDING DETAILS & INTERACTIVE VENUE CARD
-   ========================================================================== */
-
 .details-venue-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 22px;
+  gap: 20px;
   text-align: left;
+  scroll-margin-top: calc(var(--header-height) + 16px);
 }
 
 .detail-panel {
   position: relative;
-  padding: 30px 22px;
+  padding: 26px 20px;
   border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
@@ -1815,17 +1906,13 @@ button {
 .detail-panel--parchment {
   background-color: var(--parchment-50);
   border: 1px solid rgba(133, 97, 41, 0.32);
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--shadow-card);
   color: var(--ink-900);
 }
 
 .detail-panel--burgundy {
-  background-color: var(--burgundy-900);
-  background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(105, 33, 44, 0.72), rgba(45, 10, 15, 0.96) 72%),
-    url('../assets/images/burgundy-cotton.jpg');
-  background-size: cover;
-  background-position: center;
+  background-color: rgba(36, 8, 13, 0.86);
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(105, 33, 44, 0.55), rgba(33, 7, 10, 0.94) 74%);
   border: 1px solid rgba(229, 198, 134, 0.44);
   box-shadow: var(--shadow-card);
   color: var(--parchment-50);
@@ -1833,15 +1920,15 @@ button {
 }
 
 .panel-arch-header {
-  width: 120px;
-  margin: 0 auto 12px;
+  width: 112px;
+  margin: 0 auto 10px;
 }
 
 .panel-title {
-  margin: 0 0 22px;
+  margin: 0 0 18px;
   text-align: center;
   font-family: var(--font-display);
-  font-size: clamp(1.55rem, 4vw, 2rem);
+  font-size: clamp(1.45rem, 3.8vw, 1.85rem);
   font-weight: 500;
   color: var(--ink-900);
 }
@@ -1850,11 +1937,11 @@ button {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 13px;
 }
 
 .detail-row {
-  padding-bottom: 14px;
+  padding-bottom: 12px;
   border-bottom: 1px solid rgba(133, 97, 41, 0.18);
 }
 
@@ -1867,63 +1954,85 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--gold-600);
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .detail-row dt svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   flex-shrink: 0;
 }
 
 .detail-row dd {
   margin: 0;
-  padding-left: 24px;
+  padding-left: 23px;
   font-family: var(--font-serif);
-  font-size: 1.2rem;
-  line-height: 1.45;
+  font-size: 1.15rem;
+  line-height: 1.42;
   color: var(--ink-900);
 }
 
 .panel-actions {
-  margin-top: 26px;
+  margin-top: 22px;
   display: flex;
   justify-content: center;
 }
 
 .venue-eyebrow {
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .venue-name {
-  margin: 0 auto 14px;
+  margin: 0 auto 12px;
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 4.8vw, 2.3rem);
+  font-size: clamp(1.5rem, 4.4vw, 2.05rem);
   font-weight: 500;
   line-height: 1.2;
   color: var(--parchment-50);
 }
 
-.venue-address {
-  margin: 0 auto 12px;
-  max-width: 400px;
-  font-style: normal;
-  font-family: var(--font-sans);
-  font-size: 0.92rem;
-  line-height: 1.7;
+.venue-address-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 410px;
+  margin: 0 auto 18px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px dashed rgba(229, 198, 134, 0.32);
+  background: rgba(251, 246, 239, 0.04);
   color: var(--parchment-100);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: center;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.venue-address-btn:hover {
+  background: rgba(229, 198, 134, 0.1);
+  border-color: rgba(229, 198, 134, 0.65);
+}
+
+.venue-copy-hint {
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-300);
 }
 
 .venue-note {
-  margin: 0 auto 26px;
+  margin: 0 auto 18px;
   max-width: 390px;
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   font-style: italic;
   color: var(--parchment-200);
 }
@@ -1931,161 +2040,134 @@ button {
 .venue-actions {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-width: 340px;
+  gap: 10px;
+  max-width: 330px;
   width: 100%;
   margin: 0 auto;
 }
 
 /* ==========================================================================
-   SECTION 5: SHARE & CLOSING INVITATION FROM THE FAMILIES
+   SECTION 4: WARM COUPLE WELCOME & INTERACTIVE SHARE CARD
    ========================================================================== */
 
-.section--closing {
-  padding-bottom: 72px;
-}
-
-.share-card {
+.welcome-share-card {
   max-width: 760px;
-  margin: 0 auto 38px;
-  padding: 34px 20px;
+  margin: 0 auto;
+  padding: 32px 20px;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(229, 198, 134, 0.34);
-  background: rgba(33, 7, 10, 0.62);
+  border: 1px solid rgba(133, 97, 41, 0.3);
+  background-color: var(--parchment-50);
+  background-image:
+    linear-gradient(180deg, rgba(251, 246, 239, 0.94), rgba(243, 230, 216, 0.94)),
+    url('../assets/images/parchment-botanical.jpg');
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--shadow-soft);
 }
 
-.share-lead {
-  margin: 0 auto 24px;
-  max-width: 500px;
+.welcome-couple-title {
+  margin: 10px 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 4.8vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--ink-900);
+}
+
+.welcome-amp {
+  margin: 0 8px;
   font-family: var(--font-serif);
-  font-size: 1.18rem;
-  color: var(--parchment-200);
+  font-style: italic;
+  color: var(--gold-600);
+}
+
+.welcome-subline {
+  margin: 0 auto 12px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+}
+
+.closing-message {
+  margin: 0 auto 22px;
+  max-width: 560px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.08rem, 2.6vw, 1.32rem);
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--ink-700);
 }
 
 .share-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .share-fallback {
-  margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px solid rgba(229, 198, 134, 0.22);
-}
-
-.share-fallback-label {
-  margin: 0 0 12px;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold-200);
-}
-
-.share-fallback-links {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(133, 97, 41, 0.22);
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
 }
 
 .share-chip {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  padding: 8px 18px;
+  min-height: 38px;
+  padding: 6px 16px;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(229, 198, 134, 0.45);
-  background: rgba(229, 198, 134, 0.12);
-  font-size: 0.78rem;
+  border: 1px solid rgba(66, 16, 23, 0.35);
+  background: rgba(66, 16, 23, 0.06);
+  font-size: 0.76rem;
   font-weight: 500;
-  color: var(--parchment-50);
+  color: var(--ink-900);
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .share-chip:hover {
-  background: rgba(229, 198, 134, 0.24);
-  border-color: var(--gold-200);
-}
-
-.families-closing {
-  max-width: 780px;
-  margin: 28px auto 0;
-}
-
-.closing-message {
-  margin: 16px auto 32px;
-  max-width: 620px;
-  font-family: var(--font-serif);
-  font-size: clamp(1.16rem, 2.8vw, 1.44rem);
-  font-style: italic;
-  line-height: 1.72;
-  color: var(--parchment-100);
-}
-
-.families-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-}
-
-.family-box {
-  padding: 24px 18px;
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(229, 198, 134, 0.28);
-  background: rgba(33, 7, 10, 0.56);
-}
-
-.family-label {
-  display: block;
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--gold-300);
-  margin-bottom: 8px;
-}
-
-.family-name {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.2rem, 3vw, 1.48rem);
-  font-weight: 500;
+  background: var(--burgundy-900);
+  border-color: var(--burgundy-900);
   color: var(--parchment-50);
 }
 
 /* ==========================================================================
-   FOOTER, BACK-TO-TOP & LIVE TOAST
+   COMPACT FOOTER, BACK-TO-TOP & LIVE TOAST
    ========================================================================== */
 
 .site-footer {
-  padding: 52px 16px max(48px, env(safe-area-inset-bottom));
+  padding: 34px 16px max(34px, env(safe-area-inset-bottom));
   background: var(--burgundy-950);
   border-top: 1px solid rgba(229, 198, 134, 0.2);
   text-align: center;
 }
 
-.footer-bismillah {
-  margin: 0 0 12px;
-  font-family: var(--font-arabic);
-  font-size: clamp(1.2rem, 4vw, 1.65rem);
-  line-height: 1.9;
+.footer-monogram {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  letter-spacing: 0.24em;
   color: var(--gold-300);
 }
 
 .footer-script {
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   font-family: var(--font-script);
-  font-size: clamp(2.1rem, 7vw, 3.2rem);
+  font-size: clamp(1.9rem, 6.2vw, 2.75rem);
   line-height: 1.15;
   color: var(--gold-200);
 }
 
 .footer-couple {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-family: var(--font-display);
-  font-size: 1.18rem;
+  font-size: 1.08rem;
   letter-spacing: 0.05em;
   color: var(--parchment-50);
 }
@@ -2097,7 +2179,7 @@ button {
 
 .footer-date {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--parchment-200);
@@ -2229,12 +2311,7 @@ button {
   }
 
   .parchment-frame {
-    padding: 58px 42px;
-  }
-
-  .families-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    padding: 40px 36px;
   }
 
   .suite-vertical-rule {
@@ -2248,24 +2325,32 @@ button {
   }
 
   .hero-section {
-    padding: 40px 28px 56px;
+    padding: 28px 28px 36px;
   }
 
   .suite-card {
-    padding: 52px 48px 54px 210px;
+    padding: 44px 48px 46px 210px;
     border-radius: 22px;
   }
 
   .section {
-    padding: 96px 28px;
+    padding: 60px 28px;
+  }
+
+  .section--compact {
+    padding: 48px 28px;
+  }
+
+  .section--event {
+    padding: 64px 28px;
   }
 
   .detail-panel {
-    padding: 40px 34px;
+    padding: 34px 30px;
   }
 
-  .share-card {
-    padding: 44px 36px;
+  .welcome-share-card {
+    padding: 42px 36px;
   }
 
   .back-to-top {

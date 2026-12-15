@@ -4,66 +4,72 @@
  * Zero external dependencies · GitHub Pages compatible · Accessible
  *
  * HOW TO PERSONALIZE:
- * Update the placeholder values inside WEDDING_CONFIG below with your real
- * wedding information. All sections, wax seal monogram, editorial date
- * watermark, countdown, Google Maps directions, calendar invite, and share
- * links update automatically.
+ * Update the values inside WEDDING_CONFIG below. All sections, wax seal
+ * monogram, editorial date watermark, countdown, interactive blessings,
+ * Google Maps directions, calendar invite, and share links update automatically.
  */
 
 'use strict';
 
 /* ==========================================================================
-   1. CENTRALIZED WEDDING CONFIGURATION (PLACEHOLDERS UNTIL PROVIDED)
+   1. CENTRALIZED WEDDING CONFIGURATION
    ========================================================================== */
 
 const WEDDING_CONFIG = {
   couple: {
-    groomName: "[Groom's Full Name]",
-    groomShort: '[Groom]',
-    groomParents: "Son of [Groom's Parents' Names]",
-    brideName: "[Nahida]",
-    brideShort: '[Bride]',
-    brideParents: "Daughter of [Bride's Parents' Names]",
-    monogram: '[G & B]',
-    waxLeft: 'G',
-    waxRight: 'B',
-    groomFamily: "[Groom's Family Name]",
-    brideFamily: "[Bride's Family Name]"
+    groomName: 'Shabeer Faiz',
+    groomShort: 'Shabeer',
+    brideName: 'Nahida Zemeen',
+    brideShort: 'Nahida',
+    monogram: 'S & N',
+    waxLeft: 'S',
+    waxRight: 'N'
   },
 
   event: {
-    // Display strings shown on the invitation (replace with actual details)
-    dateDisplay: '[Day, DD Month YYYY]',
-    hijriDate: '[Hijri Date — Optional]',
-    timeDisplay: '[Start Time – End Time]',
-    scheduleNote: '[Nikah Ceremony & Reception Details — Optional]',
+    dateDisplay: 'Sunday, 10 January 2027',
+    // Optional Islamic date — leave empty '' to keep the row cleanly hidden
+    hijriDate: '',
+    timeDisplay: '11:00 AM – 2:30 PM',
+    scheduleNote: 'Nikah Ceremony & Wedding Gathering',
 
-    // Stacked editorial ghost watermark numerals along the right edge
-    // Automatically derived from weddingDateISO once configured (DD / MM / YY)
-    watermarkLines: ['DD', 'MM', 'YY'],
+    // Stacked editorial ghost watermark numerals (auto-derived from weddingDateISO)
+    watermarkLines: ['10', '01', '27'],
 
-    // Set to an ISO-8601 date-time string once confirmed, e.g.:
-    // weddingDateISO: '2026-12-20T11:30:00+05:30',
-    // weddingEndISO:  '2026-12-20T15:00:00+05:30',
-    // Leave as null to keep the countdown in clearly labeled Preview Mode.
-    weddingDateISO: null,
-    weddingEndISO: null
+    // ISO-8601 date-time strings (IST +05:30) for live countdown & Google Calendar
+    weddingDateISO: '2027-01-10T11:00:00+05:30',
+    weddingEndISO: '2027-01-10T14:30:00+05:30'
   },
 
   venue: {
-    name: '[Wedding Venue Name]',
-    address: '[Street Address, City, State, Postal Code]',
-    note: '[Parking Information or Landmark Directions — Optional]',
-    // Paste your Google Maps share link here once ready, e.g.:
-    // mapsUrl: 'https://maps.google.com/?q=...'
-    mapsUrl: ''
+    name: 'ALMA CONVENTION CENTER',
+    address: 'Ootty Road, Nambikkolly – Kalloor Rd, Nambikolli, Sulthan Bathery',
+    // Optional landmark / parking note — leave empty '' to hide
+    note: '',
+    mapsUrl: 'https://maps.app.goo.gl/53CYHRbcb6pbSJrz8?g_st=ac'
   },
+
+  blessings: [
+    {
+      arabic: 'بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ',
+      translit: 'Bārakallāhu lakumā wa bāraka ‘alaykumā wa jama‘a baynakumā fī khayr',
+      translation: '“May Allah bless you both, send His blessings upon you, and unite you both in goodness.”',
+      reference: 'Prophetic Wedding Du‘a'
+    },
+    {
+      arabic: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً',
+      translit: '',
+      translation: '“And of His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy.”',
+      reference: 'Surah Ar-Rum · 30:21'
+    }
+  ],
 
   messages: {
     invitation:
-      'With immense gratitude to Allah (SWT) and the love of our families, we joyfully invite you to join us as we begin our new chapter together in marriage. Your gracious presence and heartfelt prayers (du’a) will make this blessed occasion truly unforgettable.',
+      'With immense gratitude to Allah (SWT), we joyfully invite you to join us as we begin our new chapter together. Your gracious presence and heartfelt prayers (du‘a) will make this blessed occasion truly unforgettable.',
+    welcomeSubline: 'Together with our loving families, we warmly welcome you',
     closing:
-      'Your presence, warm wishes, and sincere prayers mean the world to us. We look forward to welcoming you and sharing in the joy of this blessed day, Insha’Allah.'
+      'Your presence, warm wishes, and sincere prayers mean the world to us. We look forward to celebrating this blessed day with you, Insha’Allah.'
   },
 
   audio: {
@@ -81,7 +87,7 @@ const prefersReducedMotion = () =>
 const ToastManager = (() => {
   let activeTimer = null;
 
-  function show(message, durationMs = 3400) {
+  function show(message, durationMs = 3200) {
     const region = document.getElementById('toastRegion');
     if (!region) return;
 
@@ -171,12 +177,8 @@ function populateInvitationContent() {
     waxRight: WEDDING_CONFIG.couple.waxRight,
     groomName: WEDDING_CONFIG.couple.groomName,
     groomShort: WEDDING_CONFIG.couple.groomShort,
-    groomParents: WEDDING_CONFIG.couple.groomParents,
     brideName: WEDDING_CONFIG.couple.brideName,
     brideShort: WEDDING_CONFIG.couple.brideShort,
-    brideParents: WEDDING_CONFIG.couple.brideParents,
-    groomFamily: WEDDING_CONFIG.couple.groomFamily,
-    brideFamily: WEDDING_CONFIG.couple.brideFamily,
     dateDisplay: WEDDING_CONFIG.event.dateDisplay,
     hijriDate: WEDDING_CONFIG.event.hijriDate,
     timeDisplay: WEDDING_CONFIG.event.timeDisplay,
@@ -188,27 +190,134 @@ function populateInvitationContent() {
     venueAddress: WEDDING_CONFIG.venue.address,
     venueNote: WEDDING_CONFIG.venue.note,
     invitationMessage: WEDDING_CONFIG.messages.invitation,
+    welcomeSubline: WEDDING_CONFIG.messages.welcomeSubline,
     closingMessage: WEDDING_CONFIG.messages.closing
   };
 
   document.querySelectorAll('[data-field]').forEach((el) => {
     const key = el.getAttribute('data-field');
     if (key && Object.prototype.hasOwnProperty.call(fieldMap, key)) {
-      el.textContent = fieldMap[key];
+      el.textContent = fieldMap[key] || '';
     }
   });
 
-  // Update page title only when real (non-placeholder) names are configured
-  const hasRealNames =
-    !WEDDING_CONFIG.couple.groomName.startsWith('[') &&
-    !WEDDING_CONFIG.couple.brideName.startsWith('[');
-  if (hasRealNames) {
-    document.title = `${WEDDING_CONFIG.couple.groomName} & ${WEDDING_CONFIG.couple.brideName} | Wedding Invitation`;
+  // Automatically hide optional rows when their configured value is empty
+  document.querySelectorAll('[data-optional-row]').forEach((row) => {
+    const key = row.getAttribute('data-optional-row');
+    const val = key && Object.prototype.hasOwnProperty.call(fieldMap, key) ? fieldMap[key] : '';
+    row.hidden = !String(val || '').trim();
+  });
+
+  const { groomName, brideName } = WEDDING_CONFIG.couple;
+  if (groomName && brideName) {
+    document.title = `${groomName} & ${brideName} | Wedding Invitation`;
   }
 }
 
 /* ==========================================================================
-   4. OPTIONAL BACKGROUND MUSIC CONTROLLER (PLAY/PAUSE + MUTE/UNMUTE)
+   4. INTERACTIVE ISLAMIC BLESSING SWITCHER & "SAY AMEEN" MICRO-INTERACTION
+   ========================================================================== */
+
+const BlessingCard = (() => {
+  const tabs = Array.from(document.querySelectorAll('[data-blessing-index]'));
+  const display = document.getElementById('blessingDisplay');
+  const arabicEl = document.getElementById('blessingArabic');
+  const translitEl = document.getElementById('blessingTranslit');
+  const translationEl = document.getElementById('blessingTranslation');
+  const refEl = document.getElementById('blessingReference');
+  const duaBtn = document.getElementById('sendDuaBtn');
+  const duaLabel = document.getElementById('sendDuaLabel');
+
+  let activeIndex = 0;
+  let switchTimer = null;
+
+  function renderBlessing(index, animate = true) {
+    const item = WEDDING_CONFIG.blessings[index];
+    if (!item || !display) return;
+
+    const applyText = () => {
+      if (arabicEl) arabicEl.textContent = item.arabic;
+      if (translitEl) {
+        translitEl.textContent = item.translit || '';
+        translitEl.hidden = !item.translit;
+      }
+      if (translationEl) translationEl.textContent = item.translation;
+      if (refEl) refEl.textContent = item.reference;
+    };
+
+    tabs.forEach((tab) => {
+      const tabIdx = Number(tab.getAttribute('data-blessing-index'));
+      const isSelected = tabIdx === index;
+      tab.classList.toggle('is-active', isSelected);
+      tab.setAttribute('aria-selected', String(isSelected));
+    });
+
+    if (!animate || prefersReducedMotion()) {
+      applyText();
+      return;
+    }
+
+    if (switchTimer) window.clearTimeout(switchTimer);
+    display.classList.add('is-switching');
+    switchTimer = window.setTimeout(() => {
+      applyText();
+      display.classList.remove('is-switching');
+    }, 180);
+  }
+
+  function spawnDuaSparkles() {
+    if (!duaBtn || prefersReducedMotion()) return;
+    const container = duaBtn.parentElement;
+    if (!container) return;
+
+    const glyphs = ['✦', '✧', '❀', '✦', '✧', '❀'];
+    glyphs.forEach((glyph, idx) => {
+      const spark = document.createElement('span');
+      spark.className = 'dua-sparkle';
+      spark.setAttribute('aria-hidden', 'true');
+      spark.textContent = glyph;
+      const spreadX = (idx - (glyphs.length - 1) / 2) * 26;
+      const liftY = -(36 + (idx % 3) * 14);
+      spark.style.setProperty('--dx', `${spreadX}px`);
+      spark.style.setProperty('--dy', `${liftY}px`);
+      container.appendChild(spark);
+      window.setTimeout(() => {
+        if (spark.parentNode === container) container.removeChild(spark);
+      }, 1100);
+    });
+  }
+
+  function init() {
+    renderBlessing(0, false);
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const nextIdx = Number(tab.getAttribute('data-blessing-index'));
+        if (nextIdx === activeIndex) return;
+        activeIndex = nextIdx;
+        renderBlessing(activeIndex, true);
+      });
+    });
+
+    if (duaBtn) {
+      duaBtn.addEventListener('click', () => {
+        duaBtn.setAttribute('aria-pressed', 'true');
+        if (duaLabel) {
+          duaLabel.textContent = 'Ameen · Du‘a Sent ✓';
+        }
+        spawnDuaSparkles();
+        ToastManager.show(
+          `Ameen — thank you for your prayers for ${WEDDING_CONFIG.couple.groomShort} & ${WEDDING_CONFIG.couple.brideShort}.`
+        );
+      });
+    }
+  }
+
+  return { init };
+})();
+
+/* ==========================================================================
+   5. OPTIONAL BACKGROUND MUSIC CONTROLLER (PLAY/PAUSE + MUTE/UNMUTE)
    ========================================================================== */
 
 const AudioController = (() => {
@@ -221,7 +330,6 @@ const AudioController = (() => {
   let isMuted = false;
   let usingFallbackSynth = false;
 
-  // Lightweight Web Audio gentle ambient fallback if audio file cannot decode
   let audioCtx = null;
   let masterGain = null;
   let synthInterval = null;
@@ -362,17 +470,11 @@ const AudioController = (() => {
       audioEl.volume = WEDDING_CONFIG.audio.defaultVolume;
     }
 
-    if (playBtn) {
-      playBtn.addEventListener('click', togglePlay);
-    }
-    if (muteBtn) {
-      muteBtn.addEventListener('click', toggleMute);
-    }
+    if (playBtn) playBtn.addEventListener('click', togglePlay);
+    if (muteBtn) muteBtn.addEventListener('click', toggleMute);
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden && isPlaying) {
-        pause();
-      }
+      if (document.hidden && isPlaying) pause();
     });
 
     window.addEventListener('pagehide', () => {
@@ -386,7 +488,7 @@ const AudioController = (() => {
 })();
 
 /* ==========================================================================
-   5. STAGE 1 -> STAGE 2 -> STAGE 3: POCKETFOLD & VELLUM UNFOLDING SEQUENCE
+   6. STAGE 1 -> STAGE 2 -> STAGE 3: POCKETFOLD & WAX SEAL UNFOLDING
    ========================================================================== */
 
 const EnvelopeExperience = (() => {
@@ -398,7 +500,7 @@ const EnvelopeExperience = (() => {
   const mainInvitation = document.getElementById('mainInvitation');
   const mainContent = document.getElementById('mainContent');
 
-  let state = 'closed'; // 'closed' | 'opening' | 'opened'
+  let state = 'closed';
   let timers = [];
 
   function schedule(fn, delayMs) {
@@ -414,9 +516,7 @@ const EnvelopeExperience = (() => {
 
   function finishOpening() {
     state = 'opened';
-    if (stage) {
-      stage.classList.add('is-hidden');
-    }
+    if (stage) stage.classList.add('is-hidden');
     document.body.classList.remove('is-locked');
     if (mainInvitation) {
       mainInvitation.setAttribute('aria-hidden', 'false');
@@ -432,34 +532,30 @@ const EnvelopeExperience = (() => {
     state = 'opening';
     clearTimers();
 
-    // Only start background music if the visitor explicitly opted in
     if (musicOptIn && musicOptIn.checked) {
       AudioController.play();
     }
 
-    // Reduced-motion path: clean, calm immediate reveal
     if (prefersReducedMotion()) {
       stage.classList.add('is-transitioning');
       schedule(finishOpening, 160);
       return;
     }
 
-    // Phase 1 (0ms): Antique brass wax seal lifts & cover UI fades cleanly away
+    // Phase 1: Wax seal lifts & cover UI fades away
     folio.classList.add('is-unsealing');
 
-    // Phase 2 (280ms): Right frosted vellum folds back in 3D, left burgundy
-    // pocketfold glides open with baby's breath, and wax seal rides onto left edge
+    // Phase 2: Right vellum folds back & left burgundy pocketfold opens
     schedule(() => {
       folio.classList.add('is-unfolding');
     }, 280);
 
-    // Phase 3 (520ms): Diagonal translucent vellum ribbons part outward to frame
-    // the warm sunlit cotton parchment invitation card
+    // Phase 3: Diagonal vellum ribbons part outward
     schedule(() => {
       folio.classList.add('is-vellum-parting');
     }, 520);
 
-    // Phase 4 (1900ms): Smoothly bloom and crossfade into the full Stage 3 SPA
+    // Phase 4: Smooth crossfade into the invitation
     schedule(() => {
       folio.classList.add('is-revealing');
       stage.classList.add('is-transitioning');
@@ -468,10 +564,9 @@ const EnvelopeExperience = (() => {
         mainInvitation.setAttribute('aria-hidden', 'false');
         mainInvitation.classList.add('is-visible');
       }
-    }, 1900);
+    }, 1850);
 
-    // Finalize DOM state (2650ms)
-    schedule(finishOpening, 2650);
+    schedule(finishOpening, 2550);
   }
 
   function replay() {
@@ -481,15 +576,9 @@ const EnvelopeExperience = (() => {
 
     MobileNav.close();
     ToastManager.clear();
-
     window.scrollTo({ top: 0, behavior: 'auto' });
 
-    folio.classList.remove(
-      'is-unsealing',
-      'is-unfolding',
-      'is-vellum-parting',
-      'is-revealing'
-    );
+    folio.classList.remove('is-unsealing', 'is-unfolding', 'is-vellum-parting', 'is-revealing');
     stage.classList.remove('is-transitioning', 'is-hidden');
 
     if (mainInvitation) {
@@ -504,11 +593,8 @@ const EnvelopeExperience = (() => {
   }
 
   function init() {
-    // Prevent toggling the optional music checkbox from accidentally triggering folio click
     if (musicOptInLabel) {
-      musicOptInLabel.addEventListener('click', (event) => {
-        event.stopPropagation();
-      });
+      musicOptInLabel.addEventListener('click', (event) => event.stopPropagation());
     }
 
     if (openBtn) {
@@ -543,14 +629,12 @@ const EnvelopeExperience = (() => {
 })();
 
 /* ==========================================================================
-   6. LIVE COUNTDOWN & AUTOMATIC WEDDING-DAY CELEBRATION MESSAGE
+   7. LIVE COUNTDOWN & AUTOMATIC WEDDING-DAY MESSAGE
    ========================================================================== */
 
 const WeddingCountdown = (() => {
   const timerGrid = document.getElementById('countdownTimer');
-  const previewNote = document.getElementById('countdownPreviewNote');
   const weddingDayBanner = document.getElementById('weddingDayBanner');
-
   const daysEl = document.getElementById('countdownDays');
   const hoursEl = document.getElementById('countdownHours');
   const minutesEl = document.getElementById('countdownMinutes');
@@ -558,28 +642,18 @@ const WeddingCountdown = (() => {
 
   let intervalId = null;
 
-  function resolveTargetDate() {
+  function resolveTargetMs() {
     const params = new URLSearchParams(window.location.search);
     if (params.get('preview') === 'wedding-day') {
-      return { targetMs: Date.now() - 1000, isPreview: false };
+      return Date.now() - 1000;
     }
 
-    const configuredISO = WEDDING_CONFIG.event.weddingDateISO;
-    if (configuredISO) {
-      const parsed = Date.parse(configuredISO);
-      if (!Number.isNaN(parsed)) {
-        return { targetMs: parsed, isPreview: false };
-      }
-    }
-
-    // Dynamic preview offset (no fake date displayed anywhere on page)
-    const thirtyDaysMs = (30 * 24 * 60 * 60 + 5 * 60 * 60 + 18 * 60) * 1000;
-    return { targetMs: Date.now() + thirtyDaysMs, isPreview: true };
+    const parsed = Date.parse(WEDDING_CONFIG.event.weddingDateISO || '');
+    return Number.isNaN(parsed) ? Date.now() + 30 * 86400 * 1000 : parsed;
   }
 
   function showWeddingDayState() {
     if (timerGrid) timerGrid.hidden = true;
-    if (previewNote) previewNote.hidden = true;
     if (weddingDayBanner) weddingDayBanner.hidden = false;
     if (intervalId) {
       window.clearInterval(intervalId);
@@ -592,11 +666,7 @@ const WeddingCountdown = (() => {
   }
 
   function init() {
-    const { targetMs, isPreview } = resolveTargetDate();
-
-    if (previewNote) {
-      previewNote.hidden = !isPreview;
-    }
+    const targetMs = resolveTargetMs();
 
     function renderTick() {
       const remainingMs = targetMs - Date.now();
@@ -627,7 +697,7 @@ const WeddingCountdown = (() => {
 })();
 
 /* ==========================================================================
-   7. VENUE DIRECTIONS, COPY ADDRESS, CALENDAR & WEB SHARE WITH FALLBACK
+   8. VENUE DIRECTIONS, COPY ADDRESS, GOOGLE CALENDAR & WEB SHARE
    ========================================================================== */
 
 const VenueAndShare = (() => {
@@ -649,24 +719,23 @@ const VenueAndShare = (() => {
       mapsBtn.removeAttribute('target');
       mapsBtn.addEventListener('click', (event) => {
         event.preventDefault();
-        ToastManager.show('Add your Google Maps link in js/script.js (WEDDING_CONFIG.venue.mapsUrl) to enable directions.');
+        ToastManager.show('Add your Google Maps link in js/script.js to enable directions.');
       });
     }
   }
 
   function initCopyAddress() {
     const copyBtn = document.getElementById('copyAddressBtn');
+    const addressTrigger = document.getElementById('venueAddressCopyTrigger');
     const copyLabel = document.getElementById('copyAddressLabel');
-    if (!copyBtn) return;
-
     let resetTimer = null;
 
-    copyBtn.addEventListener('click', async () => {
+    async function handleCopyAddress() {
       const fullAddress = `${WEDDING_CONFIG.venue.name}, ${WEDDING_CONFIG.venue.address}`;
       const ok = await copyTextToClipboard(fullAddress);
 
       if (ok) {
-        if (copyLabel) copyLabel.textContent = 'Address Copied';
+        if (copyLabel) copyLabel.textContent = 'Address Copied ✓';
         ToastManager.show('Venue address copied to clipboard.');
         if (resetTimer) window.clearTimeout(resetTimer);
         resetTimer = window.setTimeout(() => {
@@ -675,7 +744,10 @@ const VenueAndShare = (() => {
       } else {
         ToastManager.show('Could not copy automatically. Please copy the address manually.');
       }
-    });
+    }
+
+    if (copyBtn) copyBtn.addEventListener('click', handleCopyAddress);
+    if (addressTrigger) addressTrigger.addEventListener('click', handleCopyAddress);
   }
 
   function initAddToCalendar() {
@@ -701,7 +773,7 @@ const VenueAndShare = (() => {
 
       const params = new URLSearchParams({
         action: 'TEMPLATE',
-        text: `Wedding Celebration of ${WEDDING_CONFIG.couple.groomName} & ${WEDDING_CONFIG.couple.brideName}`,
+        text: `Wedding of ${WEDDING_CONFIG.couple.groomName} & ${WEDDING_CONFIG.couple.brideName}`,
         dates: `${startUtc}/${endUtc}`,
         details: WEDDING_CONFIG.messages.invitation,
         location: `${WEDDING_CONFIG.venue.name}, ${WEDDING_CONFIG.venue.address}`
@@ -724,8 +796,9 @@ const VenueAndShare = (() => {
     const emailLink = document.getElementById('shareEmailLink');
 
     const canonicalUrl = getCanonicalUrl();
-    const shareTitle = `Wedding Invitation — ${WEDDING_CONFIG.couple.groomName} & ${WEDDING_CONFIG.couple.brideName}`;
-    const shareText = `Bismillah. You are warmly invited to the wedding celebration of ${WEDDING_CONFIG.couple.groomName} & ${WEDDING_CONFIG.couple.brideName}.`;
+    const coupleLine = `${WEDDING_CONFIG.couple.groomName} & ${WEDDING_CONFIG.couple.brideName}`;
+    const shareTitle = `Wedding Invitation — ${coupleLine}`;
+    const shareText = `You are warmly invited to the Nikah & Wedding of ${coupleLine} on ${WEDDING_CONFIG.event.dateDisplay} (${WEDDING_CONFIG.event.timeDisplay}) at ${WEDDING_CONFIG.venue.name}.`;
 
     if (whatsappLink) {
       whatsappLink.href = `https://wa.me/?text=${encodeURIComponent(`${shareText}\n${canonicalUrl}`)}`;
@@ -751,13 +824,11 @@ const VenueAndShare = (() => {
         }
 
         const copied = await copyTextToClipboard(canonicalUrl);
-        if (fallbackPanel) {
-          fallbackPanel.hidden = false;
-        }
+        if (fallbackPanel) fallbackPanel.hidden = false;
         ToastManager.show(
           copied
-            ? 'Invitation link copied! You can also share directly below.'
-            : 'Use the share options below to share this invitation.'
+            ? 'Invitation link copied! Share via WhatsApp or Email.'
+            : 'Use WhatsApp or Copy Link to share this invitation.'
         );
       });
     }
@@ -767,14 +838,14 @@ const VenueAndShare = (() => {
       copyUrlBtn.addEventListener('click', async () => {
         const ok = await copyTextToClipboard(canonicalUrl);
         if (ok) {
-          if (copyUrlLabel) copyUrlLabel.textContent = 'Link Copied';
-          ToastManager.show('Invitation URL copied to clipboard.');
+          if (copyUrlLabel) copyUrlLabel.textContent = 'Link Copied ✓';
+          ToastManager.show('Invitation link copied to clipboard.');
           if (resetTimer) window.clearTimeout(resetTimer);
           resetTimer = window.setTimeout(() => {
-            if (copyUrlLabel) copyUrlLabel.textContent = 'Copy Invitation Link';
+            if (copyUrlLabel) copyUrlLabel.textContent = 'Copy Link';
           }, 2500);
         } else {
-          ToastManager.show('Could not copy URL automatically. Please copy from the address bar.');
+          ToastManager.show('Could not copy automatically. Please copy from the address bar.');
         }
       });
     }
@@ -791,7 +862,7 @@ const VenueAndShare = (() => {
 })();
 
 /* ==========================================================================
-   8. MOBILE NAVIGATION, SCROLL REVEALS, FLOATING PETALS & BACK-TO-TOP
+   9. MOBILE NAVIGATION, SCROLL REVEALS, FLOATING PETALS & BACK-TO-TOP
    ========================================================================== */
 
 const MobileNav = (() => {
@@ -807,8 +878,7 @@ const MobileNav = (() => {
 
   function toggle() {
     if (!menuBtn || !drawer) return;
-    const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
-    const next = !isExpanded;
+    const next = menuBtn.getAttribute('aria-expanded') !== 'true';
     menuBtn.setAttribute('aria-expanded', String(next));
     menuBtn.setAttribute('aria-label', next ? 'Close navigation menu' : 'Open navigation menu');
     drawer.hidden = !next;
@@ -849,7 +919,7 @@ function initScrollRevealsAndNavigation() {
           }
         });
       },
-      { threshold: 0.04, rootMargin: '0px 0px 40px 0px' }
+      { threshold: 0.05, rootMargin: '0px 0px 30px 0px' }
     );
 
     revealEls.forEach((el) => revealObserver.observe(el));
@@ -872,7 +942,7 @@ function initScrollRevealsAndNavigation() {
           }
         });
       },
-      { threshold: 0.35 }
+      { threshold: 0.3 }
     );
 
     sections.forEach((section) => navObserver.observe(section));
@@ -881,7 +951,7 @@ function initScrollRevealsAndNavigation() {
   const backToTopBtn = document.getElementById('backToTopBtn');
   if (backToTopBtn) {
     const updateVisibility = () => {
-      backToTopBtn.classList.toggle('is-visible', window.scrollY > 320);
+      backToTopBtn.classList.toggle('is-visible', window.scrollY > 280);
     };
 
     window.addEventListener('scroll', updateVisibility, { passive: true });
@@ -916,11 +986,12 @@ function initFloatingPetals() {
 }
 
 /* ==========================================================================
-   9. APPLICATION BOOTSTRAP
+   10. APPLICATION BOOTSTRAP
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
   populateInvitationContent();
+  BlessingCard.init();
   AudioController.init();
   EnvelopeExperience.init();
   WeddingCountdown.init();
