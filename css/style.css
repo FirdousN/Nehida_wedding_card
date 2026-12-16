@@ -1790,12 +1790,38 @@ button {
   }
 }
 
+.blessing-intro {
+  max-width: 640px;
+  margin: 8px auto 4px;
+  text-align: center;
+}
+
+.blessing-bismillah {
+  margin: 0 auto 8px;
+  line-height: 1.85;
+  color: var(--gold-500);
+}
+
+.blessing-eyebrow {
+  margin: 0 auto 14px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--gold-600);
+}
+
+.blessing-title {
+  margin: 0 auto 20px;
+  font-size: clamp(2.4rem, 7.6vw, 3.75rem);
+  line-height: 1.24;
+  color: var(--burgundy-900);
+}
+
 .invitation-message {
-  max-width: 620px;
+  max-width: 600px;
   margin: 0 auto;
   font-family: var(--font-serif);
-  font-size: clamp(1.06rem, 2.5vw, 1.28rem);
-  line-height: 1.68;
+  font-size: clamp(1.08rem, 2.5vw, 1.3rem);
+  line-height: 1.7;
   color: var(--ink-700);
 }
 

@@ -51,22 +51,17 @@ const WEDDING_CONFIG = {
 
   blessings: [
     {
-      arabic: 'بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ',
-      translit: 'Bārakallāhu lakumā wa bāraka ‘alaykumā wa jama‘a baynakumā fī khayr',
-      translation: '“May Allah bless you both, send His blessings upon you, and unite you both in goodness.”',
-      reference: 'Prophetic Wedding Du‘a'
-    },
-    {
-      arabic: 'وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً',
-      translit: '',
-      translation: '“And of His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy.”',
-      reference: 'Surah Ar-Rum · 30:21'
+      arabic: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+      translation:
+        'With gratitude to Allah and the blessings of our families, we joyfully invite you to celebrate the beginning of our married life. Your presence and prayers will make this day even more meaningful.'
     }
   ],
 
   messages: {
+    blessingEyebrow: 'Together in Faith, Forever in Love',
+    blessingTitle: 'Our beautiful beginning',
     invitation:
-      'With immense gratitude to Allah (SWT), we joyfully invite you to join us as we begin our new chapter together. Your gracious presence and heartfelt prayers (du‘a) will make this blessed occasion truly unforgettable.',
+      'With gratitude to Allah and the blessings of our families, we joyfully invite you to celebrate the beginning of our married life. Your presence and prayers will make this day even more meaningful.',
     welcomeSubline: 'Together with our loving families, we warmly welcome you',
     closing:
       'Your presence, warm wishes, and sincere prayers mean the world to us. We look forward to celebrating this blessed day with you, Insha’Allah.'
@@ -189,6 +184,8 @@ function populateInvitationContent() {
     venueName: WEDDING_CONFIG.venue.name,
     venueAddress: WEDDING_CONFIG.venue.address,
     venueNote: WEDDING_CONFIG.venue.note,
+    blessingEyebrow: WEDDING_CONFIG.messages.blessingEyebrow,
+    blessingTitle: WEDDING_CONFIG.messages.blessingTitle,
     invitationMessage: WEDDING_CONFIG.messages.invitation,
     welcomeSubline: WEDDING_CONFIG.messages.welcomeSubline,
     closingMessage: WEDDING_CONFIG.messages.closing
