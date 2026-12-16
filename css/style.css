@@ -1154,7 +1154,7 @@ button {
 .floating-petals {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 5;
   overflow: hidden;
   pointer-events: none;
 }
@@ -1462,8 +1462,26 @@ button {
   color: var(--ink-700);
 }
 
+.hero-venue-group {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.hero-venue-label {
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+  line-height: 1.2;
+}
+
 .hero-venue-display {
-  margin: 2px 0 0;
+  margin: 0;
   font-family: var(--font-serif);
   font-size: clamp(1.04rem, 3vw, 1.24rem);
   font-weight: 600;
@@ -1472,9 +1490,44 @@ button {
 
 .hero-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 6px;
+}
+
+.hero-action-btn {
+  min-height: 36px;
+  padding: 7px 11px;
+  gap: 5px;
+  font-size: 0.58rem;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+}
+
+.hero-action-btn .btn-chevron {
+  font-size: 0.88rem;
+}
+
+.hero-calendar-btn {
+  padding: 7px 10px;
+  background: rgba(251, 246, 239, 0.82);
+  border-color: rgba(66, 16, 23, 0.44);
+}
+
+.hero-calendar-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.hero-cal-label--full {
+  display: none;
+}
+
+@media (max-width: 340px) {
+  .hero-actions {
+    flex-wrap: wrap;
+  }
 }
 
 .scroll-cue {
@@ -1796,22 +1849,26 @@ button {
   text-align: center;
 }
 
-.blessing-bismillah {
+.blessing-dua-arabic {
   margin: 0 auto 8px;
-  line-height: 1.85;
+  font-size: clamp(1.22rem, 4.1vw, 1.85rem);
+  line-height: 2.05;
   color: var(--gold-500);
 }
 
-.blessing-eyebrow {
+.blessing-meaning {
+  max-width: 480px;
   margin: 0 auto 14px;
-  font-weight: 600;
-  letter-spacing: 0.24em;
+  font-family: var(--font-serif);
+  font-size: clamp(0.96rem, 2.4vw, 1.14rem);
+  font-style: italic;
+  line-height: 1.5;
   color: var(--gold-600);
 }
 
 .blessing-title {
-  margin: 0 auto 20px;
-  font-size: clamp(2.4rem, 7.6vw, 3.75rem);
+  margin: 0 auto 18px;
+  font-size: clamp(2.35rem, 7.6vw, 3.7rem);
   line-height: 1.24;
   color: var(--burgundy-900);
 }
@@ -1830,7 +1887,7 @@ button {
    ========================================================================== */
 
 .countdown-block {
-  margin-bottom: 34px;
+  margin-bottom: 40px;
 }
 
 .countdown-date-caption {
@@ -1887,6 +1944,33 @@ button {
   color: var(--parchment-200);
 }
 
+.countdown-actions {
+  margin-top: 24px;
+}
+
+.countdown-calendar-btn {
+  padding: 12px 28px;
+  background: linear-gradient(180deg, rgba(69, 18, 25, 0.78), rgba(33, 7, 10, 0.9));
+  border-color: rgba(229, 198, 134, 0.56);
+  color: var(--gold-200);
+  box-shadow: 0 10px 26px rgba(17, 3, 5, 0.36);
+}
+
+.countdown-calendar-btn svg {
+  color: var(--gold-300);
+}
+
+.countdown-calendar-btn:hover {
+  background: linear-gradient(135deg, rgba(229, 198, 134, 0.2), rgba(166, 127, 61, 0.14));
+  border-color: var(--gold-200);
+  color: var(--parchment-50);
+  box-shadow: 0 12px 28px rgba(17, 3, 5, 0.48), 0 0 0 1px rgba(247, 232, 196, 0.18);
+}
+
+.countdown-calendar-btn:hover svg {
+  color: var(--gold-200);
+}
+
 .wedding-day-banner {
   max-width: 620px;
   margin: 16px auto 0;
@@ -1915,14 +1999,15 @@ button {
 .details-venue-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
-  text-align: left;
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
   scroll-margin-top: calc(var(--header-height) + 16px);
 }
 
 .detail-panel {
   position: relative;
-  padding: 26px 20px;
+  padding: 28px 22px;
   border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
@@ -1934,6 +2019,21 @@ button {
   border: 1px solid rgba(133, 97, 41, 0.32);
   box-shadow: var(--shadow-card);
   color: var(--ink-900);
+}
+
+.detail-panel--parchment-venue {
+  background-color: var(--parchment-50);
+  background-image:
+    linear-gradient(180deg, rgba(251, 246, 239, 0.96), rgba(243, 230, 216, 0.95)),
+    url('../assets/images/parchment-botanical.jpg');
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(204, 163, 91, 0.52);
+  box-shadow:
+    0 24px 60px rgba(17, 3, 5, 0.44),
+    0 0 0 1px rgba(247, 232, 196, 0.16);
+  color: var(--ink-900);
+  text-align: center;
 }
 
 .detail-panel--burgundy {
@@ -2014,44 +2114,30 @@ button {
 }
 
 .venue-name {
-  margin: 0 auto 12px;
+  margin: 0 auto;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 4.4vw, 2.05rem);
+  font-size: clamp(1.42rem, 4.4vw, 2rem);
   font-weight: 500;
-  line-height: 1.2;
-  color: var(--parchment-50);
+  line-height: 1.24;
+  color: var(--ink-900);
 }
 
-.venue-address-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  width: 100%;
-  max-width: 410px;
-  margin: 0 auto 18px;
-  padding: 12px 14px;
-  border-radius: var(--radius-md);
-  border: 1px dashed rgba(229, 198, 134, 0.32);
-  background: rgba(251, 246, 239, 0.04);
-  color: var(--parchment-100);
+.venue-divider {
+  width: 46px;
+  height: 1px;
+  margin: 14px auto;
+  background: rgba(166, 127, 61, 0.48);
+}
+
+.venue-address {
+  max-width: 320px;
+  margin: 0 auto 22px;
   font-family: var(--font-sans);
+  font-style: normal;
   font-size: 0.9rem;
-  line-height: 1.6;
+  line-height: 1.68;
+  color: var(--ink-700);
   text-align: center;
-  transition: background-color 0.22s ease, border-color 0.22s ease;
-}
-
-.venue-address-btn:hover {
-  background: rgba(229, 198, 134, 0.1);
-  border-color: rgba(229, 198, 134, 0.65);
-}
-
-.venue-copy-hint {
-  font-size: 0.66rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold-300);
 }
 
 .venue-note {
@@ -2060,16 +2146,52 @@ button {
   font-family: var(--font-serif);
   font-size: 1.02rem;
   font-style: italic;
-  color: var(--parchment-200);
+  color: var(--ink-600);
 }
 
 .venue-actions {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 10px;
-  max-width: 330px;
   width: 100%;
   margin: 0 auto;
+}
+
+.venue-maps-btn {
+  width: 100%;
+  max-width: 310px;
+}
+
+.venue-copy-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-700);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: color 0.22s ease, background-color 0.22s ease;
+}
+
+.venue-copy-link svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--gold-600);
+}
+
+.venue-copy-link:hover {
+  color: var(--burgundy-900);
+  background: rgba(91, 40, 48, 0.08);
 }
 
 /* ==========================================================================
@@ -2343,6 +2465,39 @@ button {
   .suite-vertical-rule {
     display: flex;
   }
+
+  .hero-actions {
+    gap: 10px;
+  }
+
+  .hero-action-btn {
+    min-height: 44px;
+    padding: 11px 20px;
+    gap: 8px;
+    font-size: 0.72rem;
+    letter-spacing: 0.13em;
+  }
+
+  .hero-action-btn .btn-chevron {
+    font-size: 1.05rem;
+  }
+
+  .hero-calendar-btn {
+    padding: 11px 18px;
+  }
+
+  .hero-calendar-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .hero-cal-label--short {
+    display: none;
+  }
+
+  .hero-cal-label--full {
+    display: inline;
+  }
 }
 
 @media (min-width: 768px) {
@@ -2393,12 +2548,6 @@ button {
   .mobile-menu-btn,
   .mobile-nav-drawer {
     display: none !important;
-  }
-
-  .details-venue-grid {
-    grid-template-columns: 1fr 1.05fr;
-    gap: 28px;
-    align-items: stretch;
   }
 }
 

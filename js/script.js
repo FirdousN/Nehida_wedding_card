@@ -51,18 +51,16 @@ const WEDDING_CONFIG = {
 
   blessings: [
     {
-      arabic: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
-      translation:
-        'With gratitude to Allah and the blessings of our families, we joyfully invite you to celebrate the beginning of our married life. Your presence and prayers will make this day even more meaningful.'
+      arabic: 'بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ',
+      meaning: '“May Allah bless you both and unite you in goodness.”'
     }
   ],
 
   messages: {
-    blessingEyebrow: 'Together in Faith, Forever in Love',
     blessingTitle: 'Our beautiful beginning',
     invitation:
       'With gratitude to Allah and the blessings of our families, we joyfully invite you to celebrate the beginning of our married life. Your presence and prayers will make this day even more meaningful.',
-    welcomeSubline: 'Together with our loving families, we warmly welcome you',
+    welcomeSubline: 'Together with our loving families, Shabeer Faiz & Nahida Zemeen warmly welcome you',
     closing:
       'Your presence, warm wishes, and sincere prayers mean the world to us. We look forward to celebrating this blessed day with you, Insha’Allah.'
   },
@@ -184,7 +182,7 @@ function populateInvitationContent() {
     venueName: WEDDING_CONFIG.venue.name,
     venueAddress: WEDDING_CONFIG.venue.address,
     venueNote: WEDDING_CONFIG.venue.note,
-    blessingEyebrow: WEDDING_CONFIG.messages.blessingEyebrow,
+    blessingMeaning: WEDDING_CONFIG.blessings[0] ? WEDDING_CONFIG.blessings[0].meaning : '',
     blessingTitle: WEDDING_CONFIG.messages.blessingTitle,
     invitationMessage: WEDDING_CONFIG.messages.invitation,
     welcomeSubline: WEDDING_CONFIG.messages.welcomeSubline,
@@ -216,98 +214,15 @@ function populateInvitationContent() {
    ========================================================================== */
 
 const BlessingCard = (() => {
-  const tabs = Array.from(document.querySelectorAll('[data-blessing-index]'));
   const display = document.getElementById('blessingDisplay');
   const arabicEl = document.getElementById('blessingArabic');
-  const translitEl = document.getElementById('blessingTranslit');
-  const translationEl = document.getElementById('blessingTranslation');
-  const refEl = document.getElementById('blessingReference');
-  const duaBtn = document.getElementById('sendDuaBtn');
-  const duaLabel = document.getElementById('sendDuaLabel');
-
-  let activeIndex = 0;
-  let switchTimer = null;
-
-  function renderBlessing(index, animate = true) {
-    const item = WEDDING_CONFIG.blessings[index];
-    if (!item || !display) return;
-
-    const applyText = () => {
-      if (arabicEl) arabicEl.textContent = item.arabic;
-      if (translitEl) {
-        translitEl.textContent = item.translit || '';
-        translitEl.hidden = !item.translit;
-      }
-      if (translationEl) translationEl.textContent = item.translation;
-      if (refEl) refEl.textContent = item.reference;
-    };
-
-    tabs.forEach((tab) => {
-      const tabIdx = Number(tab.getAttribute('data-blessing-index'));
-      const isSelected = tabIdx === index;
-      tab.classList.toggle('is-active', isSelected);
-      tab.setAttribute('aria-selected', String(isSelected));
-    });
-
-    if (!animate || prefersReducedMotion()) {
-      applyText();
-      return;
-    }
-
-    if (switchTimer) window.clearTimeout(switchTimer);
-    display.classList.add('is-switching');
-    switchTimer = window.setTimeout(() => {
-      applyText();
-      display.classList.remove('is-switching');
-    }, 180);
-  }
-
-  function spawnDuaSparkles() {
-    if (!duaBtn || prefersReducedMotion()) return;
-    const container = duaBtn.parentElement;
-    if (!container) return;
-
-    const glyphs = ['✦', '✧', '❀', '✦', '✧', '❀'];
-    glyphs.forEach((glyph, idx) => {
-      const spark = document.createElement('span');
-      spark.className = 'dua-sparkle';
-      spark.setAttribute('aria-hidden', 'true');
-      spark.textContent = glyph;
-      const spreadX = (idx - (glyphs.length - 1) / 2) * 26;
-      const liftY = -(36 + (idx % 3) * 14);
-      spark.style.setProperty('--dx', `${spreadX}px`);
-      spark.style.setProperty('--dy', `${liftY}px`);
-      container.appendChild(spark);
-      window.setTimeout(() => {
-        if (spark.parentNode === container) container.removeChild(spark);
-      }, 1100);
-    });
-  }
+  const meaningEl = document.getElementById('blessingMeaning');
 
   function init() {
-    renderBlessing(0, false);
-
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const nextIdx = Number(tab.getAttribute('data-blessing-index'));
-        if (nextIdx === activeIndex) return;
-        activeIndex = nextIdx;
-        renderBlessing(activeIndex, true);
-      });
-    });
-
-    if (duaBtn) {
-      duaBtn.addEventListener('click', () => {
-        duaBtn.setAttribute('aria-pressed', 'true');
-        if (duaLabel) {
-          duaLabel.textContent = 'Ameen · Du‘a Sent ✓';
-        }
-        spawnDuaSparkles();
-        ToastManager.show(
-          `Ameen — thank you for your prayers for ${WEDDING_CONFIG.couple.groomShort} & ${WEDDING_CONFIG.couple.brideShort}.`
-        );
-      });
-    }
+    const item = WEDDING_CONFIG.blessings[0];
+    if (!item || !display) return;
+    if (arabicEl && item.arabic) arabicEl.textContent = item.arabic;
+    if (meaningEl && item.meaning) meaningEl.textContent = item.meaning;
   }
 
   return { init };
@@ -611,7 +526,7 @@ const EnvelopeExperience = (() => {
       });
     }
 
-    ['replayBtnHeader', 'replayBtnMobile', 'replayBtnFooter', 'heroSealReplayBtn'].forEach((id) => {
+    ['replayBtnHeader', 'replayBtnMobile', 'heroSealReplayBtn'].forEach((id) => {
       const btn = document.getElementById(id);
       if (btn) btn.addEventListener('click', replay);
     });
@@ -723,7 +638,6 @@ const VenueAndShare = (() => {
 
   function initCopyAddress() {
     const copyBtn = document.getElementById('copyAddressBtn');
-    const addressTrigger = document.getElementById('venueAddressCopyTrigger');
     const copyLabel = document.getElementById('copyAddressLabel');
     let resetTimer = null;
 
@@ -736,7 +650,7 @@ const VenueAndShare = (() => {
         ToastManager.show('Venue address copied to clipboard.');
         if (resetTimer) window.clearTimeout(resetTimer);
         resetTimer = window.setTimeout(() => {
-          if (copyLabel) copyLabel.textContent = 'Copy Venue Address';
+          if (copyLabel) copyLabel.textContent = 'Copy Address';
         }, 2500);
       } else {
         ToastManager.show('Could not copy automatically. Please copy the address manually.');
@@ -744,14 +658,18 @@ const VenueAndShare = (() => {
     }
 
     if (copyBtn) copyBtn.addEventListener('click', handleCopyAddress);
-    if (addressTrigger) addressTrigger.addEventListener('click', handleCopyAddress);
   }
 
   function initAddToCalendar() {
-    const calBtn = document.getElementById('addToCalendarBtn');
-    if (!calBtn) return;
+    const calButtons = Array.from(
+      new Set([
+        ...document.querySelectorAll('[data-action="add-to-calendar"]'),
+        ...(document.getElementById('addToCalendarBtn') ? [document.getElementById('addToCalendarBtn')] : [])
+      ])
+    );
+    if (calButtons.length === 0) return;
 
-    calBtn.addEventListener('click', () => {
+    const handleAddToCalendar = () => {
       const startISO = WEDDING_CONFIG.event.weddingDateISO;
       if (!startISO) {
         ToastManager.show('Set weddingDateISO in js/script.js to enable Add to Google Calendar.');
@@ -781,7 +699,9 @@ const VenueAndShare = (() => {
         '_blank',
         'noopener,noreferrer'
       );
-    });
+    };
+
+    calButtons.forEach((btn) => btn.addEventListener('click', handleAddToCalendar));
   }
 
   function initSharing() {
@@ -968,7 +888,7 @@ function initFloatingPetals() {
   if (!container || prefersReducedMotion()) return;
 
   const symbols = ['✦', '❀', '✧'];
-  const count = 9;
+  const count = 15;
 
   for (let i = 0; i < count; i += 1) {
     const mote = document.createElement('span');
